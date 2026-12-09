@@ -1,0 +1,371 @@
+{
+  "@@locale": "ar",
+  "appTitle": "قطرة",
+  "enterCode": "دخّلي الكود متاعك",
+  "scanCard": "الكارطة",
+  "wrongCode": "الكود موش صحيح",
+  "waitRetry": "استنّي شوية وعاودي",
+  "noConnection": "ما فماش كونيكسيون",
+  "genericError": "صار مشكل",
+  "retry": "عاودي",
+  "newBatch": "تقطيرة جديدة",
+  "myBatches": "تقطيراتي",
+  "stock": "المخزون",
+  "workshop": "ورشتي",
+  "logout": "خروج",
+  "flowers": "النوّار",
+  "floralWater": "الماء",
+  "kg": "كغ",
+  "ratio": "ماء لكل كيلو نوّار",
+  "ratioIndicative": "مؤشر تقريبي",
+  "today": "اليوم",
+  "date": "النهار",
+  "next": "التالي",
+  "back": "رجوع",
+  "save": "تسجيل",
+  "later": "نوزن مبعد",
+  "batchSaved": "التقطيرة تسجّلت",
+  "chooseProduct": "شنوّة تقطّري؟",
+  "productZhar": "ماء الزهر",
+  "productWard": "ماء الورد",
+  "productAtarchia": "ماء العطرشية",
+  "noBatches": "ما فماش تقطيرات",
+  "noBatchesHint": "ابدي تقطيرة جديدة",
+  "noBottles": "ما فماش قوارير",
+  "noBottlesHint": "القوارير يظهروا هنا كي تعبّيهم من تقطيرة",
+  "totalWater": "الماء الكل",
+  "batchesCount": "تقطيرات",
+  "bottlesInStock": "قوارير",
+  "statusOpen": "مازالت",
+  "statusComplete": "كمّلت",
+  "statusCancelled": "ملغية",
+  "sourceManual": "مدخّل باليد",
+  "sourceDevice": "موزون بالصندوق",
+  "addWater": "زيدي الماء",
+  "correctWeight": "صلّحي الوزن",
+  "measurements": "الأوزان",
+  "recent": "آخر تقطيرات",
+  "voiceSoon": "الصوت مش متوفر",
+  "locality": "البلاصة",
+  "products": "المنتوجات",
+  "all": "الكل",
+  "batchCode": "رقم التقطيرة",
+  "measuredLocked": "هذي موزونة بالصندوق، ما تتبدّلش باليد",
+  "batchLocked": "فما قوارير من هذي التقطيرة، ما تتبدّلش",
+  "invalidWeight": "الوزن موش صحيح",
+  "scanHint": "حطّي الكارطة قدّام الكاميرا",
+  "language": "اللغة",
+  "sellOrKeep": "تبيعي ولا تخلّي؟",
+  "toSell": "نبيع",
+  "toKeep": "نخلّي",
+  "forSale": "للبيع",
+  "kept": "مخلّية للدار",
+  "bottleIt": "عبّي القوارير",
+  "bottleSize": "قدّاش القارورة؟",
+  "howManyBottles": "قدّاش من قارورة؟",
+  "ml": "مل",
+  "waterLeft": "الماء الباقي",
+  "labels": "الإتيكات",
+  "printLabels": "اطبعي الإتيكات",
+  "souk": "السوق",
+  "whichSouk": "أما سوق؟",
+  "goToSouk": "نخرج للسوق",
+  "takeBottles": "قدّاش تهزّي؟",
+  "take": "نهزّ",
+  "taken": "هزّيت",
+  "returned": "رجعوا",
+  "pricePerBottle": "سوم القارورة",
+  "tnd": "د",
+  "endDay": "كمّلت النهار",
+  "sold": "تباعو",
+  "nothingToSell": "ما فماش قوارير للبيع",
+  "nothingToSellHint": "اختاري «نبيع» في تقطيرة وعبّي القوارير",
+  "earnings": "فلوسي",
+  "thisMonth": "هالشهر",
+  "total": "المجموع",
+  "noEarnings": "مازال ما بعتي شي",
+  "orders": "طلبيات",
+  "noOrders": "ما فماش طلبيات",
+  "call": "كلّمي",
+  "orderPending": "جديدة",
+  "orderConfirmed": "مقبولة",
+  "orderReady": "حاضرة",
+  "orderCollected": "تسلّمت",
+  "orderCancelled": "ملغية",
+  "cancel": "ألغي",
+  "toDecide": "تقطيرات تستنّى قرارك",
+  "distilledOn": "تقطّرت نهار",
+  "weighedAtStill": "موزونة في القطّار",
+  "declaredByProducer": "الوزن قالتو المنتجة",
+  "origin": "منين",
+  "orderAgain": "اطلب مرة أخرى",
+  "yourName": "اسمك",
+  "yourPhone": "تليفونك",
+  "pickupPlace": "وين تستلم؟",
+  "quantity": "العدد",
+  "send": "ابعث",
+  "orderSent": "الطلبية وصلت للمنتجة",
+  "bottleNotFound": "القارورة هذي موش معروفة",
+  "payOnPickup": "الخلاص كي تستلم",
+  "batchNotComplete": "لازم الوزنين قبل",
+  "bottlesOut": "فما قوارير خرجوا ولا تباعو",
+  "notEnoughWater": "الماء ما يكفيش",
+  "soukAlreadyOpen": "نهار السوق مازال محلول",
+  "soukClosed": "النهار هذا تسكّر",
+  "newOrderArrived": "جاتك طلبية جديدة",
+  "whereToSell": "وين نبيع",
+  "soukPrices": "السوم في الأسواق",
+  "soukPricesHint": "سوم اللتر، حسب اللي شافوه النساء ولا باعو بيه في آخر شهرين.",
+  "noSoukPrices": "ما فماش سوم مسجّل. كي تشوفي السوم في السوق، سجّليه.",
+  "best": "الأحسن",
+  "seenTimes": "{count} مرات",
+  "@seenTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "perLitre": "اللتر",
+  "iSawAPrice": "شفت السوم في السوق",
+  "priceSaved": "السوم تسجّل، يعيشك",
+  "publicPrices": "السوم في البلايص الأخرى",
+  "publicPricesHint": "سوم منشور في الجرايد والمتاجر، سوم اللتر. القارورة الصغيرة تتباع أغلى باللتر.",
+  "channelDirect": "بيع مباشر",
+  "channelFair": "الصالونات",
+  "channelOnlineShop": "متاجر الإنترنت",
+  "channelSupermarket": "السوبرماركت (ماء المعامل)",
+  "pricesCount": "{count} سوم",
+  "@pricesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchTrends": "شكون يلوّج عليه في الإنترنت",
+  "strongMonths": "أكثر شهور",
+  "topRegions": "أكثر ولايات",
+  "otherOutlets": "وين تنجم تبيع زادة",
+  "outletSouk": "السوق الأسبوعي",
+  "outletSoukAdvice": "بيعي بالقارورة للناس مباشرة. شوفي السوم في السوق قبل ما تخرجي.",
+  "outletMiddleman": "الجمّاع (الوسيط)",
+  "outletMiddlemanAdvice": "يشري الكل مرة وحدة أما بسوم أقل. قارني سومو مع سوم السوق قبل ما تبيعي.",
+  "outletPastry": "الحلواجية",
+  "outletPastryAdvice": "يشريو بالكمية قبل رمضان والأعياد والأعراس. اعرضي بيدون من 1 لـ 5 لتر.",
+  "outletHerbalist": "العطّارة والصيدليات",
+  "outletHerbalistAdvice": "يحبّو قوارير صغار نظاف بإتيكة واضحة. الكود QR يطمّنهم على الصفاء.",
+  "outletHotel": "النزل والحمّامات",
+  "outletHotelAdvice": "طلبيات منتظمة في موسم السياحة. لازم كمية ثابتة كل شهر.",
+  "outletDiaspora": "التوانسة في الخارج",
+  "outletDiasporaAdvice": "العايلة اللي تجي في الصيف تهز معاها. الطلبية من قبل تسهّل.",
+  "outletNeroli": "معامل النيرولي",
+  "outletNeroliAdvice": "يشريو النوّار الطري موش الماء. قارني سوم النوّار مع اللي تربحيه بالتقطير.",
+  "calendar": "الرزنامة",
+  "everyWeekday": "كل {day}",
+  "@everyWeekday": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dateToConfirm": "لازم نثبتو",
+  "noDate": "التاريخ ما تحدّدش",
+  "highDemand": "الناس يشريو برشا",
+  "noEvents": "ما فماش مواعيد مسجّلة.",
+  "surveyPrice": "حسب البحث الميداني",
+  "surveySales": "{count} بيعات",
+  "@surveySales": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "citedByProducers": "{count} نساء ذكروه",
+  "@citedByProducers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "suggestedPrice": "السوم المقترح",
+  "suggestedPriceHint": "حسب أسوام السوق في آخر 7 أيام. تقريبي، وانتي اللي تقرّري السوم.",
+  "noRecentPrices": "ما فماش أسوام مسجّلة في السوق في آخر 7 أيام، ما نجموش نقترحو سوم.",
+  "priceConcentrated": "+5٪ ماء مركّز",
+  "pricePeak": "+20٪ {event}",
+  "@pricePeak": {
+    "placeholders": {
+      "event": {
+        "type": "String"
+      }
+    }
+  },
+  "priceFloor": "ما ينزلش تحت الكلفة ({price} د اللتر)",
+  "@priceFloor": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "costNotSet": "الكلفة مازالت ما تحطّتش",
+  "adviceSellNow": "بيعي توا، الطلب عالي",
+  "adviceKeepSome": "خلّي شوية للموسم",
+  "adviceAnyTime": "بيعي على راحتك",
+  "adviceReasonPeakNow": "{event} توا",
+  "@adviceReasonPeakNow": {
+    "placeholders": {
+      "event": {
+        "type": "String"
+      }
+    }
+  },
+  "adviceReasonPeakSoon": "{event} بعد {days} يوم",
+  "@adviceReasonPeakSoon": {
+    "placeholders": {
+      "event": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "adviceReasonSearchedNow": "الناس تلوّج عليه برشا هالشهر",
+  "adviceReasonSearchedNext": "الناس تلوّج عليه برشا في {month}",
+  "@adviceReasonSearchedNext": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "adviceReasonNone": "ما فماش موسم قريب",
+  "indicativeAdvice": "نصيحة تقريبية",
+  "offerExists": "عندك عرض كيفو، بدّليه",
+  "offerUnavailable": "العرض هذا ما عادش موجود",
+  "notEnoughBottles": "القوارير ما يكفيوش",
+  "myShop": "متجري",
+  "myShopHint": "اللي تحطّيه هنا يبان في المتجر. العدد يتحسب وحدو من القوارير اللي قررتي تبيعيهم.",
+  "addOffer": "زيد عرض",
+  "noOffers": "ما عندك حتى عرض في المتجر",
+  "pickup": "وين يستلموها؟",
+  "pickupHint": "مثلاً: سوق نابل، نهار الخميس",
+  "shownInShop": "تبان في المتجر",
+  "availableCount": "{count} متوفّرة",
+  "@availableCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "waitingCount": "{count} في الانتظار",
+  "@waitingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noBottlesForOffer": "ما عندكش قوارير للعرض هذا. عبّي قوارير من تقطيرة قررتي تبيعيها.",
+  "fromShop": "من المتجر",
+  "fromBottle": "من قارورة",
+  "shop": "المتجر",
+  "shopIntro": "ماء مقطّر في الدار، من عند نساء الريف. الخلاص كي تستلم.",
+  "shopEmpty": "ما فما حتى شي للبيع توا",
+  "orderThis": "اطلب",
+  "messageOptional": "كلمة للمنتجة (اختياري)",
+  "orderPlaced": "طلبيتك وصلت",
+  "trackingCode": "كود المتابعة",
+  "keepTrackingCode": "خبّي الكود هذا باش تتبّع طلبيتك.",
+  "trackOrder": "تتبّع طلبية",
+  "track": "شوف",
+  "orderNotFound": "ما لقيناش الطلبية هذي",
+  "leftCount": "باقي {count}",
+  "@leftCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderedOn": "تطلبت نهار",
+  "cancelOrderQuestion": "تلغي الطلبية؟",
+  "keepOrder": "لا، خلّيها",
+  "editOffer": "بدّلي العرض",
+  "yesterday": "البارح",
+  "whenDistilled": "وقتاش قطّرتي؟",
+  "otherDay": "نهار آخر",
+  "@monthNames": {
+    "description": "Twelve (or seven, Monday first) names separated by ، (Arabic comma)."
+  },
+  "monthNames": "جانفي،فيفري،مارس،أفريل،ماي،جوان،جويلية،أوت،سبتمبر،أكتوبر،نوفمبر،ديسمبر",
+  "@weekdayNames": {
+    "description": "Twelve (or seven, Monday first) names separated by ، (Arabic comma)."
+  },
+  "weekdayNames": "الاثنين،الثلاثاء،الأربعاء،الخميس،الجمعة،السبت،الأحد",
+  "howMuchFlowers": "قدّاش وزن النوّار؟",
+  "howMuchWater": "قدّاش وزن الماء؟",
+  "holdToHear": "اقعد نازلة على أي حاجة باش تسمعيها",
+  "dashboardIntro": "شنوّة تحبّي تعملي اليوم؟",
+  "dateHint": "اختاري اليوم، ولا البارح، ولا نهار آخر.",
+  "weightHint": "البوتون الكبير يزيد ولا ينقّص كيلو، والصغير مية غرام.",
+  "confirmHint": "شوفي اللي كتبتي، وكان صحيح اضغطي تسجيل.",
+  "coolingWater": "ماء التبريد",
+  "hottest": "أكثر سخانة",
+  "lastReading": "آخر قيس",
+  "coolingAlert": "تنبيه ماء التبريد",
+  "coolingAlertHint": "كي يوصل ماء التبريد للسخانة هذي، الصندوق ينبّهك.",
+  "noAlert": "ما فماش تنبيه",
+  "removeAlert": "نحّي التنبيه",
+  "tooHot": "ماء التبريد سخون برشا",
+  "openBatch": "شوفي التقطيرة",
+  "gotIt": "فهمت",
+  "stillBox": "الصندوق",
+  "boxOnline": "متّصل",
+  "boxOffline": "الصندوق موش متّصل",
+  "tareScale": "صفّري الميزان",
+  "tareHint": "نحّي كل شي من فوق الميزان، ولا خلّي كان السطل الفارغ.",
+  "tareNow": "صفّري",
+  "tareWaiting": "نستنّاو في الصندوق…",
+  "tareDone": "الميزان ولّى على صفر",
+  "tareFailed": "الصندوق ما نجّمش يصفّر",
+  "tareNoAnswer": "الصندوق ما جاوبش",
+  "tareHistory": "تاريخ التصفير",
+  "tareFromBox": "من الصندوق",
+  "tareFromPhone": "من التليفون",
+  "tareContainer": "وزن الوعاء",
+  "noTaresYet": "الميزان ما تصفّرش قبل",
+  "tareUnstable": "الميزان كان يتحرّك",
+  "tareBusy": "الصندوق كان خدّام",
+  "tareSensorError": "مشكلة في الميزان",
+  "tareOverload": "ثقيل برشا على الميزان",
+  "tryAgain": "عاودي",
+  "ratioHigh": "النسبة أعلى من العادة",
+  "ratioHighHint": "ثبّتي في وزن النوّار ووزن الماء. كان تزاد ماء، النسبة تطلع.",
+  "ratioLow": "النسبة أقل من العادة",
+  "ratioLowHint": "ثبّتي في وزن النوّار ووزن الماء، ممكن غلطة في الوزن.",
+  "ratioUsual": "العادة متاعك",
+  "ratioMinLimit": "أقل حد معقول",
+  "ratioMaxLimit": "أكبر حد معقول",
+  "orchard": "الجنان",
+  "orchardIntro": "هنا تشوفي كان الشجر يستحق الماء.",
+  "needsWater": "الشجر يستحق الماء",
+  "waterTrees": "اسقي الشجر.",
+  "soilOk": "التربة فيها الماء",
+  "sensorNotSet": "الحساس مازال ما تضبطش",
+  "sensorNotSetHint": "اللي ركّب الحساس لازم يضبطو.",
+  "noReadingYet": "مازال ما جا حتى قيس",
+  "soilMoisture": "رطوبة التربة",
+  "airTemp": "سخانة الهواء",
+  "airHumidity": "رطوبة الهواء",
+  "soilWet": "مبلولة",
+  "soilDry": "يابسة",
+  "seeOrchard": "شوفي الجنان",
+  "noSensors": "ما عندكش حساس في الجنان",
+  "noSensorsHint": "كي يركّبولك حساس، تشوفي هنا كان الشجر يستحق الماء."
+}

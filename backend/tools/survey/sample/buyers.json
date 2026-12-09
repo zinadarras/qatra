@@ -1,0 +1,17 @@
+{
+  "_comment": "SAMPLE, NOT REAL ANSWERS. Shape of a KoboToolbox API v2 export of the buyers' form, to test `npm run survey:sync -- --buyers tools/survey/sample/buyers.json`. A real sync replaces it.",
+  "count": 2,
+  "next": null,
+  "results": [
+    {
+      "_id": 9100001, "_submission_time": "2026-11-07T09:00:00",
+      "b1/enqueteur": "sample", "b1/date": "2026-11-07", "b1/souk": "Nabeul", "b1/consentement": "oui",
+      "b2/produit": "zhar", "b2/volume": "500", "b2/prix_dt": "13", "b2/usage": "patisserie", "b3/payer_plus": "2"
+    },
+    {
+      "_id": 9100002, "_submission_time": "2026-11-07T09:20:00",
+      "b1/enqueteur": "sample", "b1/date": "2026-11-07", "b1/souk": "Nabeul", "b1/consentement": "oui",
+      "b2/produit": "ward", "b2/volume": "1000", "b2/prix_dt": "40", "b2/usage": "cadeau beaute", "b3/payer_plus": "5"
+    }
+  ]
+}

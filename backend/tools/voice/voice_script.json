@@ -1,0 +1,333 @@
+{
+  "_comment": "What each voice key says: the listed texts from mobile/lib/l10n/app_<lang>.arb, read in order, for each language (ar Tunisian, fr, en). Run `npm run voice:generate` after changing this file or any of those texts.",
+  "screen_access": [
+    "enterCode"
+  ],
+  "screen_scan_card": [
+    "scanHint"
+  ],
+  "screen_dashboard": [
+    "dashboardIntro",
+    "holdToHear"
+  ],
+  "screen_choose_product": [
+    "chooseProduct"
+  ],
+  "screen_choose_date": [
+    "whenDistilled",
+    "dateHint"
+  ],
+  "screen_flowers_weight": [
+    "howMuchFlowers",
+    "weightHint"
+  ],
+  "screen_water_weight": [
+    "howMuchWater",
+    "weightHint"
+  ],
+  "screen_confirm_batch": [
+    "confirmHint"
+  ],
+  "screen_batch_saved": [
+    "batchSaved"
+  ],
+  "screen_history": [
+    "myBatches"
+  ],
+  "screen_batch_detail": [
+    "measurements"
+  ],
+  "screen_stock": [
+    "stock"
+  ],
+  "screen_workshop": [
+    "workshop"
+  ],
+  "screen_orchard": [
+    "orchard",
+    "orchardIntro"
+  ],
+  "ratio_explained": [
+    "ratio",
+    "ratioIndicative"
+  ],
+  "product_zhar": [
+    "productZhar"
+  ],
+  "product_ward": [
+    "productWard"
+  ],
+  "product_atarchia": [
+    "productAtarchia"
+  ],
+  "err_wrong_code": [
+    "wrongCode"
+  ],
+  "err_wait_and_retry": [
+    "waitRetry"
+  ],
+  "err_no_connection": [
+    "noConnection"
+  ],
+  "err_invalid_weight": [
+    "invalidWeight"
+  ],
+  "err_measured_batch": [
+    "measuredLocked"
+  ],
+  "err_batch_locked": [
+    "batchLocked"
+  ],
+  "err_generic": [
+    "genericError"
+  ],
+  "err_access_needed": [
+    "genericError"
+  ],
+  "err_batch_cancelled": [
+    "genericError"
+  ],
+  "err_invalid_input": [
+    "genericError"
+  ],
+  "err_not_found": [
+    "genericError"
+  ],
+  "sell_or_keep": [
+    "sellOrKeep"
+  ],
+  "screen_bottling": [
+    "bottleIt",
+    "howManyBottles"
+  ],
+  "screen_labels": [
+    "printLabels"
+  ],
+  "screen_souk": [
+    "souk",
+    "takeBottles"
+  ],
+  "screen_souk_close": [
+    "returned",
+    "pricePerBottle"
+  ],
+  "screen_earnings": [
+    "earnings"
+  ],
+  "screen_orders": [
+    "orders"
+  ],
+  "screen_public_bottle": [
+    "orderAgain"
+  ],
+  "order_received": [
+    "newOrderArrived"
+  ],
+  "err_batch_not_complete": [
+    "batchNotComplete"
+  ],
+  "err_bottles_out": [
+    "bottlesOut"
+  ],
+  "err_not_enough_water": [
+    "notEnoughWater"
+  ],
+  "err_souk_open": [
+    "soukAlreadyOpen"
+  ],
+  "err_souk_closed": [
+    "soukClosed"
+  ],
+  "screen_where_to_sell": [
+    "whereToSell",
+    "soukPrices"
+  ],
+  "advice_sell_now": [
+    "adviceSellNow"
+  ],
+  "advice_keep_some": [
+    "adviceKeepSome"
+  ],
+  "advice_any_time": [
+    "adviceAnyTime"
+  ],
+  "outlet_souk": [
+    "outletSouk",
+    "outletSoukAdvice"
+  ],
+  "outlet_middleman": [
+    "outletMiddleman",
+    "outletMiddlemanAdvice"
+  ],
+  "outlet_pastry": [
+    "outletPastry",
+    "outletPastryAdvice"
+  ],
+  "outlet_herbalist": [
+    "outletHerbalist",
+    "outletHerbalistAdvice"
+  ],
+  "outlet_hotel": [
+    "outletHotel",
+    "outletHotelAdvice"
+  ],
+  "outlet_diaspora": [
+    "outletDiaspora",
+    "outletDiasporaAdvice"
+  ],
+  "outlet_neroli": [
+    "outletNeroli",
+    "outletNeroliAdvice"
+  ],
+  "screen_my_shop": [
+    "myShop",
+    "myShopHint"
+  ],
+  "screen_shop": [
+    "shopIntro"
+  ],
+  "screen_track": [
+    "trackOrder"
+  ],
+  "err_offer_exists": [
+    "offerExists"
+  ],
+  "err_offer_unavailable": [
+    "offerUnavailable"
+  ],
+  "err_not_enough_bottles": [
+    "notEnoughBottles"
+  ],
+  "empty_batches": [
+    "noBatches",
+    "noBatchesHint"
+  ],
+  "empty_bottles": [
+    "noBottles",
+    "noBottlesHint"
+  ],
+  "empty_to_sell": [
+    "nothingToSell",
+    "nothingToSellHint"
+  ],
+  "empty_earnings": [
+    "noEarnings"
+  ],
+  "empty_orders": [
+    "noOrders"
+  ],
+  "empty_offers": [
+    "noOffers"
+  ],
+  "say_addOffer": [
+    "addOffer"
+  ],
+  "say_addWater": [
+    "addWater"
+  ],
+  "say_bottleIt": [
+    "bottleIt"
+  ],
+  "say_call": [
+    "call"
+  ],
+  "say_cancel": [
+    "cancel"
+  ],
+  "say_endDay": [
+    "endDay"
+  ],
+  "say_goToSouk": [
+    "goToSouk"
+  ],
+  "say_iSawAPrice": [
+    "iSawAPrice"
+  ],
+  "say_keepOrder": [
+    "keepOrder"
+  ],
+  "say_later": [
+    "later"
+  ],
+  "say_logout": [
+    "logout"
+  ],
+  "say_newBatch": [
+    "newBatch"
+  ],
+  "say_next": [
+    "next"
+  ],
+  "say_orderCancelled": [
+    "orderCancelled"
+  ],
+  "say_orderCollected": [
+    "orderCollected"
+  ],
+  "say_orderConfirmed": [
+    "orderConfirmed"
+  ],
+  "say_orderPending": [
+    "orderPending"
+  ],
+  "say_orderReady": [
+    "orderReady"
+  ],
+  "say_orderThis": [
+    "orderThis"
+  ],
+  "say_otherDay": [
+    "otherDay"
+  ],
+  "say_printLabels": [
+    "printLabels"
+  ],
+  "say_retry": [
+    "retry"
+  ],
+  "say_save": [
+    "save"
+  ],
+  "say_scanCard": [
+    "scanCard"
+  ],
+  "say_send": [
+    "send"
+  ],
+  "say_statusCancelled": [
+    "statusCancelled"
+  ],
+  "say_statusComplete": [
+    "statusComplete"
+  ],
+  "say_statusOpen": [
+    "statusOpen"
+  ],
+  "say_take": [
+    "take"
+  ],
+  "say_toDecide": [
+    "toDecide"
+  ],
+  "say_today": [
+    "today"
+  ],
+  "say_track": [
+    "track"
+  ],
+  "say_yesterday": [
+    "yesterday"
+  ],
+  "say_toSell": [
+    "toSell"
+  ],
+  "say_toKeep": [
+    "toKeep"
+  ],
+  "err_box_offline": [
+    "boxOffline"
+  ],
+  "say_back": [
+    "back"
+  ]
+}

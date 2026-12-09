@@ -1,0 +1,12 @@
+# QATRA topic ACL — contract v1 (docs/MQTT.md)
+
+# Backend: everything under the QATRA tree.
+user qatra-backend
+topic readwrite qatra/v1/#
+
+# Every device (%u = its MQTT username) may only use ITS OWN topics.
+pattern write qatra/v1/dev/%u/up
+pattern write qatra/v1/dev/%u/status
+pattern read  qatra/v1/dev/%u/ack
+pattern read  qatra/v1/dev/%u/cmd
+pattern read  qatra/v1/dev/%u/config

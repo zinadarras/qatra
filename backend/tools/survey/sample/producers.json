@@ -1,0 +1,50 @@
+{
+  "_comment": "SAMPLE, NOT REAL ANSWERS. Shape of a KoboToolbox API v2 export of the producers' form, to test `npm run survey:sync -- --producers tools/survey/sample/producers.json` without a Kobo account. A real sync replaces it (the database mirrors Kobo).",
+  "count": 4,
+  "next": null,
+  "results": [
+    {
+      "_id": 9000001, "_submission_time": "2026-11-03T09:10:00", "meta/instanceID": "uuid:sample-1",
+      "s1/enqueteur": "sample", "s1/date": "2026-11-03", "s1/village": "dar_chaabane", "s1/consentement": "oui",
+      "s2/produits": "zhar", "s3/energie": "gaz", "s3/materiau": "cuivre",
+      "s5/distillations": [
+        { "s5/distillations/d_produit": "zhar", "s5/distillations/d_mois": "4", "s5/distillations/d_fleurs_kg": "10", "s5/distillations/d_eau_l": "11", "s5/distillations/d_duree_h": "4" }
+      ],
+      "s6/ventes": [
+        { "s6/ventes/v_produit": "zhar", "s6/ventes/v_volume": "1000", "s6/ventes/v_prix_dt": "20", "s6/ventes/v_canal": "intermediaire", "s6/ventes/v_mois": "4" },
+        { "s6/ventes/v_produit": "zhar", "s6/ventes/v_volume": "500", "s6/ventes/v_prix_dt": "14", "s6/ventes/v_canal": "souk", "s6/ventes/v_mois": "4" }
+      ],
+      "s7/souks_frequentes": [
+        { "s7/souks_frequentes/k_souk": "nabeul", "s7/souks_frequentes/k_jour": "ven" },
+        { "s7/souks_frequentes/k_souk": "korba", "s7/souks_frequentes/k_jour": "sam" }
+      ]
+    },
+    {
+      "_id": 9000002, "_submission_time": "2026-11-03T11:40:00", "meta/instanceID": "uuid:sample-2",
+      "s1/enqueteur": "sample", "s1/date": "2026-11-03", "s1/village": "beni_khiar", "s1/consentement": "oui",
+      "s2/produits": "zhar ward",
+      "s6/ventes": [
+        { "s6/ventes/v_produit": "zhar", "s6/ventes/v_volume": "1000", "s6/ventes/v_prix_dt": "24", "s6/ventes/v_canal": "intermediaire" },
+        { "s6/ventes/v_produit": "zhar", "s6/ventes/v_volume": "1000", "s6/ventes/v_prix_dt": "32", "s6/ventes/v_canal": "patissier" }
+      ],
+      "s7/souks_frequentes": [
+        { "s7/souks_frequentes/k_souk": "nabeul", "s7/souks_frequentes/k_jour": "ven" }
+      ]
+    },
+    {
+      "_id": 9000003, "_submission_time": "2026-11-04T10:05:00", "meta/instanceID": "uuid:sample-3",
+      "s1/enqueteur": "sample", "s1/date": "2026-11-04", "s1/village": "korba", "s1/consentement": "oui",
+      "s2/produits": "zhar",
+      "s6/ventes": [
+        { "s6/ventes/v_produit": "zhar", "s6/ventes/v_volume": "500", "s6/ventes/v_prix_dt": "11", "s6/ventes/v_canal": "intermediaire" }
+      ],
+      "s7/souks_frequentes": [
+        { "s7/souks_frequentes/k_souk": "korba", "s7/souks_frequentes/k_jour": "sam" }
+      ]
+    },
+    {
+      "_id": 9000004, "_submission_time": "2026-11-04T15:30:00", "meta/instanceID": "uuid:sample-4",
+      "s1/enqueteur": "sample", "s1/date": "2026-11-04", "s1/village": "nabeul", "s1/consentement": "non"
+    }
+  ]
+}

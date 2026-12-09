@@ -1,0 +1,1083 @@
+{
+  "_comment": "Short pieces read one after another by the app (lib/core/voice/spoken.dart): numbers, units, dates and a few labels that go with them. Texts per language; not in the .arb files because most are never shown.",
+  "num_0": {
+    "ar": "صفر",
+    "fr": "zéro",
+    "en": "zero"
+  },
+  "num_1": {
+    "ar": "واحد",
+    "fr": "un",
+    "en": "one"
+  },
+  "num_2": {
+    "ar": "زوز",
+    "fr": "deux",
+    "en": "two"
+  },
+  "num_3": {
+    "ar": "ثلاثة",
+    "fr": "trois",
+    "en": "three"
+  },
+  "num_4": {
+    "ar": "أربعة",
+    "fr": "quatre",
+    "en": "four"
+  },
+  "num_5": {
+    "ar": "خمسة",
+    "fr": "cinq",
+    "en": "five"
+  },
+  "num_6": {
+    "ar": "ستّة",
+    "fr": "six",
+    "en": "six"
+  },
+  "num_7": {
+    "ar": "سبعة",
+    "fr": "sept",
+    "en": "seven"
+  },
+  "num_8": {
+    "ar": "ثمنية",
+    "fr": "huit",
+    "en": "eight"
+  },
+  "num_9": {
+    "ar": "تسعة",
+    "fr": "neuf",
+    "en": "nine"
+  },
+  "num_10": {
+    "ar": "عشرة",
+    "fr": "dix",
+    "en": "ten"
+  },
+  "num_11": {
+    "ar": "حداش",
+    "fr": "onze",
+    "en": "eleven"
+  },
+  "num_12": {
+    "ar": "ثناش",
+    "fr": "douze",
+    "en": "twelve"
+  },
+  "num_13": {
+    "ar": "ثلطاش",
+    "fr": "treize",
+    "en": "thirteen"
+  },
+  "num_14": {
+    "ar": "أربعطاش",
+    "fr": "quatorze",
+    "en": "fourteen"
+  },
+  "num_15": {
+    "ar": "خمسطاش",
+    "fr": "quinze",
+    "en": "fifteen"
+  },
+  "num_16": {
+    "ar": "سطّاش",
+    "fr": "seize",
+    "en": "sixteen"
+  },
+  "num_17": {
+    "ar": "سبعطاش",
+    "fr": "dix-sept",
+    "en": "seventeen"
+  },
+  "num_18": {
+    "ar": "ثمنطاش",
+    "fr": "dix-huit",
+    "en": "eighteen"
+  },
+  "num_19": {
+    "ar": "تسعطاش",
+    "fr": "dix-neuf",
+    "en": "nineteen"
+  },
+  "num_20": {
+    "ar": "عشرين",
+    "fr": "vingt",
+    "en": "twenty"
+  },
+  "num_21": {
+    "ar": "واحد و عشرين",
+    "fr": "vingt et un",
+    "en": "twenty-one"
+  },
+  "num_22": {
+    "ar": "اثنين و عشرين",
+    "fr": "vingt-deux",
+    "en": "twenty-two"
+  },
+  "num_23": {
+    "ar": "ثلاثة و عشرين",
+    "fr": "vingt-trois",
+    "en": "twenty-three"
+  },
+  "num_24": {
+    "ar": "أربعة و عشرين",
+    "fr": "vingt-quatre",
+    "en": "twenty-four"
+  },
+  "num_25": {
+    "ar": "خمسة و عشرين",
+    "fr": "vingt-cinq",
+    "en": "twenty-five"
+  },
+  "num_26": {
+    "ar": "ستّة و عشرين",
+    "fr": "vingt-six",
+    "en": "twenty-six"
+  },
+  "num_27": {
+    "ar": "سبعة و عشرين",
+    "fr": "vingt-sept",
+    "en": "twenty-seven"
+  },
+  "num_28": {
+    "ar": "ثمنية و عشرين",
+    "fr": "vingt-huit",
+    "en": "twenty-eight"
+  },
+  "num_29": {
+    "ar": "تسعة و عشرين",
+    "fr": "vingt-neuf",
+    "en": "twenty-nine"
+  },
+  "num_30": {
+    "ar": "ثلاثين",
+    "fr": "trente",
+    "en": "thirty"
+  },
+  "num_31": {
+    "ar": "واحد و ثلاثين",
+    "fr": "trente et un",
+    "en": "thirty-one"
+  },
+  "num_32": {
+    "ar": "اثنين و ثلاثين",
+    "fr": "trente-deux",
+    "en": "thirty-two"
+  },
+  "num_33": {
+    "ar": "ثلاثة و ثلاثين",
+    "fr": "trente-trois",
+    "en": "thirty-three"
+  },
+  "num_34": {
+    "ar": "أربعة و ثلاثين",
+    "fr": "trente-quatre",
+    "en": "thirty-four"
+  },
+  "num_35": {
+    "ar": "خمسة و ثلاثين",
+    "fr": "trente-cinq",
+    "en": "thirty-five"
+  },
+  "num_36": {
+    "ar": "ستّة و ثلاثين",
+    "fr": "trente-six",
+    "en": "thirty-six"
+  },
+  "num_37": {
+    "ar": "سبعة و ثلاثين",
+    "fr": "trente-sept",
+    "en": "thirty-seven"
+  },
+  "num_38": {
+    "ar": "ثمنية و ثلاثين",
+    "fr": "trente-huit",
+    "en": "thirty-eight"
+  },
+  "num_39": {
+    "ar": "تسعة و ثلاثين",
+    "fr": "trente-neuf",
+    "en": "thirty-nine"
+  },
+  "num_40": {
+    "ar": "أربعين",
+    "fr": "quarante",
+    "en": "forty"
+  },
+  "num_41": {
+    "ar": "واحد و أربعين",
+    "fr": "quarante et un",
+    "en": "forty-one"
+  },
+  "num_42": {
+    "ar": "اثنين و أربعين",
+    "fr": "quarante-deux",
+    "en": "forty-two"
+  },
+  "num_43": {
+    "ar": "ثلاثة و أربعين",
+    "fr": "quarante-trois",
+    "en": "forty-three"
+  },
+  "num_44": {
+    "ar": "أربعة و أربعين",
+    "fr": "quarante-quatre",
+    "en": "forty-four"
+  },
+  "num_45": {
+    "ar": "خمسة و أربعين",
+    "fr": "quarante-cinq",
+    "en": "forty-five"
+  },
+  "num_46": {
+    "ar": "ستّة و أربعين",
+    "fr": "quarante-six",
+    "en": "forty-six"
+  },
+  "num_47": {
+    "ar": "سبعة و أربعين",
+    "fr": "quarante-sept",
+    "en": "forty-seven"
+  },
+  "num_48": {
+    "ar": "ثمنية و أربعين",
+    "fr": "quarante-huit",
+    "en": "forty-eight"
+  },
+  "num_49": {
+    "ar": "تسعة و أربعين",
+    "fr": "quarante-neuf",
+    "en": "forty-nine"
+  },
+  "num_50": {
+    "ar": "خمسين",
+    "fr": "cinquante",
+    "en": "fifty"
+  },
+  "num_51": {
+    "ar": "واحد و خمسين",
+    "fr": "cinquante et un",
+    "en": "fifty-one"
+  },
+  "num_52": {
+    "ar": "اثنين و خمسين",
+    "fr": "cinquante-deux",
+    "en": "fifty-two"
+  },
+  "num_53": {
+    "ar": "ثلاثة و خمسين",
+    "fr": "cinquante-trois",
+    "en": "fifty-three"
+  },
+  "num_54": {
+    "ar": "أربعة و خمسين",
+    "fr": "cinquante-quatre",
+    "en": "fifty-four"
+  },
+  "num_55": {
+    "ar": "خمسة و خمسين",
+    "fr": "cinquante-cinq",
+    "en": "fifty-five"
+  },
+  "num_56": {
+    "ar": "ستّة و خمسين",
+    "fr": "cinquante-six",
+    "en": "fifty-six"
+  },
+  "num_57": {
+    "ar": "سبعة و خمسين",
+    "fr": "cinquante-sept",
+    "en": "fifty-seven"
+  },
+  "num_58": {
+    "ar": "ثمنية و خمسين",
+    "fr": "cinquante-huit",
+    "en": "fifty-eight"
+  },
+  "num_59": {
+    "ar": "تسعة و خمسين",
+    "fr": "cinquante-neuf",
+    "en": "fifty-nine"
+  },
+  "num_60": {
+    "ar": "ستّين",
+    "fr": "soixante",
+    "en": "sixty"
+  },
+  "num_61": {
+    "ar": "واحد و ستّين",
+    "fr": "soixante et un",
+    "en": "sixty-one"
+  },
+  "num_62": {
+    "ar": "اثنين و ستّين",
+    "fr": "soixante-deux",
+    "en": "sixty-two"
+  },
+  "num_63": {
+    "ar": "ثلاثة و ستّين",
+    "fr": "soixante-trois",
+    "en": "sixty-three"
+  },
+  "num_64": {
+    "ar": "أربعة و ستّين",
+    "fr": "soixante-quatre",
+    "en": "sixty-four"
+  },
+  "num_65": {
+    "ar": "خمسة و ستّين",
+    "fr": "soixante-cinq",
+    "en": "sixty-five"
+  },
+  "num_66": {
+    "ar": "ستّة و ستّين",
+    "fr": "soixante-six",
+    "en": "sixty-six"
+  },
+  "num_67": {
+    "ar": "سبعة و ستّين",
+    "fr": "soixante-sept",
+    "en": "sixty-seven"
+  },
+  "num_68": {
+    "ar": "ثمنية و ستّين",
+    "fr": "soixante-huit",
+    "en": "sixty-eight"
+  },
+  "num_69": {
+    "ar": "تسعة و ستّين",
+    "fr": "soixante-neuf",
+    "en": "sixty-nine"
+  },
+  "num_70": {
+    "ar": "سبعين",
+    "fr": "soixante-dix",
+    "en": "seventy"
+  },
+  "num_71": {
+    "ar": "واحد و سبعين",
+    "fr": "soixante et onze",
+    "en": "seventy-one"
+  },
+  "num_72": {
+    "ar": "اثنين و سبعين",
+    "fr": "soixante-douze",
+    "en": "seventy-two"
+  },
+  "num_73": {
+    "ar": "ثلاثة و سبعين",
+    "fr": "soixante-treize",
+    "en": "seventy-three"
+  },
+  "num_74": {
+    "ar": "أربعة و سبعين",
+    "fr": "soixante-quatorze",
+    "en": "seventy-four"
+  },
+  "num_75": {
+    "ar": "خمسة و سبعين",
+    "fr": "soixante-quinze",
+    "en": "seventy-five"
+  },
+  "num_76": {
+    "ar": "ستّة و سبعين",
+    "fr": "soixante-seize",
+    "en": "seventy-six"
+  },
+  "num_77": {
+    "ar": "سبعة و سبعين",
+    "fr": "soixante-dix-sept",
+    "en": "seventy-seven"
+  },
+  "num_78": {
+    "ar": "ثمنية و سبعين",
+    "fr": "soixante-dix-huit",
+    "en": "seventy-eight"
+  },
+  "num_79": {
+    "ar": "تسعة و سبعين",
+    "fr": "soixante-dix-neuf",
+    "en": "seventy-nine"
+  },
+  "num_80": {
+    "ar": "ثمانين",
+    "fr": "quatre-vingts",
+    "en": "eighty"
+  },
+  "num_81": {
+    "ar": "واحد و ثمانين",
+    "fr": "quatre-vingt-un",
+    "en": "eighty-one"
+  },
+  "num_82": {
+    "ar": "اثنين و ثمانين",
+    "fr": "quatre-vingt-deux",
+    "en": "eighty-two"
+  },
+  "num_83": {
+    "ar": "ثلاثة و ثمانين",
+    "fr": "quatre-vingt-trois",
+    "en": "eighty-three"
+  },
+  "num_84": {
+    "ar": "أربعة و ثمانين",
+    "fr": "quatre-vingt-quatre",
+    "en": "eighty-four"
+  },
+  "num_85": {
+    "ar": "خمسة و ثمانين",
+    "fr": "quatre-vingt-cinq",
+    "en": "eighty-five"
+  },
+  "num_86": {
+    "ar": "ستّة و ثمانين",
+    "fr": "quatre-vingt-six",
+    "en": "eighty-six"
+  },
+  "num_87": {
+    "ar": "سبعة و ثمانين",
+    "fr": "quatre-vingt-sept",
+    "en": "eighty-seven"
+  },
+  "num_88": {
+    "ar": "ثمنية و ثمانين",
+    "fr": "quatre-vingt-huit",
+    "en": "eighty-eight"
+  },
+  "num_89": {
+    "ar": "تسعة و ثمانين",
+    "fr": "quatre-vingt-neuf",
+    "en": "eighty-nine"
+  },
+  "num_90": {
+    "ar": "تسعين",
+    "fr": "quatre-vingt-dix",
+    "en": "ninety"
+  },
+  "num_91": {
+    "ar": "واحد و تسعين",
+    "fr": "quatre-vingt-onze",
+    "en": "ninety-one"
+  },
+  "num_92": {
+    "ar": "اثنين و تسعين",
+    "fr": "quatre-vingt-douze",
+    "en": "ninety-two"
+  },
+  "num_93": {
+    "ar": "ثلاثة و تسعين",
+    "fr": "quatre-vingt-treize",
+    "en": "ninety-three"
+  },
+  "num_94": {
+    "ar": "أربعة و تسعين",
+    "fr": "quatre-vingt-quatorze",
+    "en": "ninety-four"
+  },
+  "num_95": {
+    "ar": "خمسة و تسعين",
+    "fr": "quatre-vingt-quinze",
+    "en": "ninety-five"
+  },
+  "num_96": {
+    "ar": "ستّة و تسعين",
+    "fr": "quatre-vingt-seize",
+    "en": "ninety-six"
+  },
+  "num_97": {
+    "ar": "سبعة و تسعين",
+    "fr": "quatre-vingt-dix-sept",
+    "en": "ninety-seven"
+  },
+  "num_98": {
+    "ar": "ثمنية و تسعين",
+    "fr": "quatre-vingt-dix-huit",
+    "en": "ninety-eight"
+  },
+  "num_99": {
+    "ar": "تسعة و تسعين",
+    "fr": "quatre-vingt-dix-neuf",
+    "en": "ninety-nine"
+  },
+  "num_h1": {
+    "ar": "مية",
+    "fr": "cent",
+    "en": "one hundred"
+  },
+  "num_h1_and": {
+    "ar": "مية و",
+    "fr": "cent",
+    "en": "one hundred and"
+  },
+  "num_h2": {
+    "ar": "ميتين",
+    "fr": "deux cents",
+    "en": "two hundred"
+  },
+  "num_h2_and": {
+    "ar": "ميتين و",
+    "fr": "deux cent",
+    "en": "two hundred and"
+  },
+  "num_h3": {
+    "ar": "ثلاثمية",
+    "fr": "trois cents",
+    "en": "three hundred"
+  },
+  "num_h3_and": {
+    "ar": "ثلاثمية و",
+    "fr": "trois cent",
+    "en": "three hundred and"
+  },
+  "num_h4": {
+    "ar": "ربعمية",
+    "fr": "quatre cents",
+    "en": "four hundred"
+  },
+  "num_h4_and": {
+    "ar": "ربعمية و",
+    "fr": "quatre cent",
+    "en": "four hundred and"
+  },
+  "num_h5": {
+    "ar": "خمسمية",
+    "fr": "cinq cents",
+    "en": "five hundred"
+  },
+  "num_h5_and": {
+    "ar": "خمسمية و",
+    "fr": "cinq cent",
+    "en": "five hundred and"
+  },
+  "num_h6": {
+    "ar": "ستّمية",
+    "fr": "six cents",
+    "en": "six hundred"
+  },
+  "num_h6_and": {
+    "ar": "ستّمية و",
+    "fr": "six cent",
+    "en": "six hundred and"
+  },
+  "num_h7": {
+    "ar": "سبعمية",
+    "fr": "sept cents",
+    "en": "seven hundred"
+  },
+  "num_h7_and": {
+    "ar": "سبعمية و",
+    "fr": "sept cent",
+    "en": "seven hundred and"
+  },
+  "num_h8": {
+    "ar": "ثمنمية",
+    "fr": "huit cents",
+    "en": "eight hundred"
+  },
+  "num_h8_and": {
+    "ar": "ثمنمية و",
+    "fr": "huit cent",
+    "en": "eight hundred and"
+  },
+  "num_h9": {
+    "ar": "تسعمية",
+    "fr": "neuf cents",
+    "en": "nine hundred"
+  },
+  "num_h9_and": {
+    "ar": "تسعمية و",
+    "fr": "neuf cent",
+    "en": "nine hundred and"
+  },
+  "num_c3": {
+    "ar": "ثلاث",
+    "fr": "trois",
+    "en": "three"
+  },
+  "num_c4": {
+    "ar": "ربع",
+    "fr": "quatre",
+    "en": "four"
+  },
+  "num_c5": {
+    "ar": "خمس",
+    "fr": "cinq",
+    "en": "five"
+  },
+  "num_c6": {
+    "ar": "ستّ",
+    "fr": "six",
+    "en": "six"
+  },
+  "num_c7": {
+    "ar": "سبع",
+    "fr": "sept",
+    "en": "seven"
+  },
+  "num_c8": {
+    "ar": "ثمن",
+    "fr": "huit",
+    "en": "eight"
+  },
+  "num_c9": {
+    "ar": "تسع",
+    "fr": "neuf",
+    "en": "nine"
+  },
+  "num_c10": {
+    "ar": "عشر",
+    "fr": "dix",
+    "en": "ten"
+  },
+  "num_k1": {
+    "ar": "ألف",
+    "fr": "mille",
+    "en": "one thousand"
+  },
+  "num_k1_and": {
+    "ar": "ألف و",
+    "fr": "mille",
+    "en": "one thousand"
+  },
+  "num_k2": {
+    "ar": "ألفين",
+    "fr": "deux mille",
+    "en": "two thousand"
+  },
+  "num_k2_and": {
+    "ar": "ألفين و",
+    "fr": "deux mille",
+    "en": "two thousand"
+  },
+  "num_thousands": {
+    "ar": "آلاف",
+    "fr": "mille",
+    "en": "thousand"
+  },
+  "num_thousands_and": {
+    "ar": "آلاف و",
+    "fr": "mille",
+    "en": "thousand"
+  },
+  "num_thousand": {
+    "ar": "ألف",
+    "fr": "mille",
+    "en": "thousand"
+  },
+  "num_thousand_and": {
+    "ar": "ألف و",
+    "fr": "mille",
+    "en": "thousand"
+  },
+  "unit_kilo": {
+    "ar": "كيلو",
+    "fr": "kilos",
+    "en": "kilos"
+  },
+  "unit_kilo_and": {
+    "ar": "كيلو و",
+    "fr": "kilos et",
+    "en": "kilos and"
+  },
+  "unit_gram": {
+    "ar": "غرام",
+    "fr": "grammes",
+    "en": "grams"
+  },
+  "unit_dinar": {
+    "ar": "دينار",
+    "fr": "dinars",
+    "en": "dinars"
+  },
+  "unit_dinar_and": {
+    "ar": "دينار و",
+    "fr": "dinars et",
+    "en": "dinars and"
+  },
+  "unit_millime": {
+    "ar": "مليم",
+    "fr": "millimes",
+    "en": "millimes"
+  },
+  "unit_bottles": {
+    "ar": "قوارير",
+    "fr": "bouteilles",
+    "en": "bottles"
+  },
+  "unit_ml": {
+    "ar": "ميليلتر",
+    "fr": "millilitres",
+    "en": "millilitres"
+  },
+  "unit_times": {
+    "ar": "مرّات",
+    "fr": "fois",
+    "en": "times"
+  },
+  "weekday_1": {
+    "ar": "الاثنين",
+    "fr": "lundi",
+    "en": "Monday"
+  },
+  "weekday_2": {
+    "ar": "الثلاثاء",
+    "fr": "mardi",
+    "en": "Tuesday"
+  },
+  "weekday_3": {
+    "ar": "الأربعاء",
+    "fr": "mercredi",
+    "en": "Wednesday"
+  },
+  "weekday_4": {
+    "ar": "الخميس",
+    "fr": "jeudi",
+    "en": "Thursday"
+  },
+  "weekday_5": {
+    "ar": "الجمعة",
+    "fr": "vendredi",
+    "en": "Friday"
+  },
+  "weekday_6": {
+    "ar": "السبت",
+    "fr": "samedi",
+    "en": "Saturday"
+  },
+  "weekday_7": {
+    "ar": "الأحد",
+    "fr": "dimanche",
+    "en": "Sunday"
+  },
+  "month_1": {
+    "ar": "جانفي",
+    "fr": "janvier",
+    "en": "January"
+  },
+  "month_2": {
+    "ar": "فيفري",
+    "fr": "février",
+    "en": "February"
+  },
+  "month_3": {
+    "ar": "مارس",
+    "fr": "mars",
+    "en": "March"
+  },
+  "month_4": {
+    "ar": "أفريل",
+    "fr": "avril",
+    "en": "April"
+  },
+  "month_5": {
+    "ar": "ماي",
+    "fr": "mai",
+    "en": "May"
+  },
+  "month_6": {
+    "ar": "جوان",
+    "fr": "juin",
+    "en": "June"
+  },
+  "month_7": {
+    "ar": "جويلية",
+    "fr": "juillet",
+    "en": "July"
+  },
+  "month_8": {
+    "ar": "أوت",
+    "fr": "août",
+    "en": "August"
+  },
+  "month_9": {
+    "ar": "سبتمبر",
+    "fr": "septembre",
+    "en": "September"
+  },
+  "month_10": {
+    "ar": "أكتوبر",
+    "fr": "octobre",
+    "en": "October"
+  },
+  "month_11": {
+    "ar": "نوفمبر",
+    "fr": "novembre",
+    "en": "November"
+  },
+  "month_12": {
+    "ar": "ديسمبر",
+    "fr": "décembre",
+    "en": "December"
+  },
+  "unit_batches": {
+    "ar": "تقطيرات",
+    "fr": "distillations",
+    "en": "distillations"
+  },
+  "unit_degrees": {
+    "ar": "درجة",
+    "fr": "degrés",
+    "en": "degrees"
+  },
+  "label_cooling_water": {
+    "ar": "ماء التبريد",
+    "fr": "eau de refroidissement",
+    "en": "cooling water"
+  },
+  "label_hottest": {
+    "ar": "أكثر سخانة",
+    "fr": "le plus chaud",
+    "en": "hottest"
+  },
+  "label_last": {
+    "ar": "آخر قيس",
+    "fr": "dernière mesure",
+    "en": "last reading"
+  },
+  "label_cooling_alert": {
+    "ar": "تنبيه ماء التبريد",
+    "fr": "Alerte eau de refroidissement",
+    "en": "Cooling-water alert"
+  },
+  "label_cooling_alert_hint": {
+    "ar": "كي يوصل ماء التبريد للسخانة هذي، الصندوق ينبّهك.",
+    "fr": "Quand l'eau de refroidissement atteint cette température, le boîtier vous prévient.",
+    "en": "When the cooling water reaches this temperature, the box warns you."
+  },
+  "label_no_alert": {
+    "ar": "ما فماش تنبيه",
+    "fr": "Pas d'alerte",
+    "en": "No alert"
+  },
+  "label_remove_alert": {
+    "ar": "نحّي التنبيه",
+    "fr": "Supprimer l'alerte",
+    "en": "Remove the alert"
+  },
+  "label_too_hot": {
+    "ar": "ماء التبريد سخون برشا",
+    "fr": "L'eau de refroidissement a trop chauffé",
+    "en": "The cooling water got too hot"
+  },
+  "label_open_batch": {
+    "ar": "شوفي التقطيرة",
+    "fr": "Voir la distillation",
+    "en": "Open the batch"
+  },
+  "label_got_it": {
+    "ar": "فهمت",
+    "fr": "Compris",
+    "en": "Got it"
+  },
+  "label_still_box": {
+    "ar": "الصندوق",
+    "fr": "Le boîtier",
+    "en": "The box"
+  },
+  "label_box_online": {
+    "ar": "الصندوق متّصل",
+    "fr": "Connecté",
+    "en": "Connected"
+  },
+  "label_box_offline": {
+    "ar": "الصندوق موش متّصل",
+    "fr": "Le boîtier n'est pas connecté",
+    "en": "The box is not connected"
+  },
+  "label_tare_scale": {
+    "ar": "صفّري الميزان",
+    "fr": "Mettre la balance à zéro",
+    "en": "Zero the scale"
+  },
+  "label_tare_hint": {
+    "ar": "نحّي كل شي من فوق الميزان، ولا خلّي كان السطل الفارغ.",
+    "fr": "Retirez tout de la balance, ou laissez seulement le seau vide.",
+    "en": "Take everything off the scale, or leave only the empty bucket."
+  },
+  "label_tare_now": {
+    "ar": "صفّري",
+    "fr": "Mettre à zéro",
+    "en": "Zero it"
+  },
+  "label_tare_waiting": {
+    "ar": "نستنّاو في الصندوق",
+    "fr": "On attend le boîtier",
+    "en": "Waiting for the box"
+  },
+  "label_tare_done": {
+    "ar": "الميزان ولّى على صفر",
+    "fr": "La balance est à zéro",
+    "en": "The scale is at zero"
+  },
+  "label_tare_failed": {
+    "ar": "الصندوق ما نجّمش يصفّر",
+    "fr": "Le boîtier n'a pas pu mettre à zéro",
+    "en": "The box could not zero the scale"
+  },
+  "label_tare_no_answer": {
+    "ar": "الصندوق ما جاوبش",
+    "fr": "Le boîtier n'a pas répondu",
+    "en": "The box did not answer"
+  },
+  "label_tare_history": {
+    "ar": "تاريخ التصفير",
+    "fr": "Historique des remises à zéro",
+    "en": "Zeroing history"
+  },
+  "label_tare_from_box": {
+    "ar": "من الصندوق",
+    "fr": "Sur le boîtier",
+    "en": "On the box"
+  },
+  "label_tare_from_phone": {
+    "ar": "من التليفون",
+    "fr": "Depuis le téléphone",
+    "en": "From the phone"
+  },
+  "label_tare_container": {
+    "ar": "وزن الوعاء",
+    "fr": "Poids du contenant",
+    "en": "Container weight"
+  },
+  "label_no_tares": {
+    "ar": "الميزان ما تصفّرش قبل",
+    "fr": "La balance n'a pas encore été mise à zéro",
+    "en": "The scale has not been zeroed yet"
+  },
+  "label_tare_unstable": {
+    "ar": "الميزان كان يتحرّك",
+    "fr": "La balance bougeait",
+    "en": "The scale was moving"
+  },
+  "label_tare_busy": {
+    "ar": "الصندوق كان خدّام",
+    "fr": "Le boîtier était occupé",
+    "en": "The box was busy"
+  },
+  "label_tare_sensor_error": {
+    "ar": "مشكلة في الميزان",
+    "fr": "Problème de balance",
+    "en": "Scale problem"
+  },
+  "label_tare_overload": {
+    "ar": "ثقيل برشا على الميزان",
+    "fr": "Trop lourd pour la balance",
+    "en": "Too heavy for the scale"
+  },
+  "label_try_again": {
+    "ar": "عاودي",
+    "fr": "Réessayer",
+    "en": "Try again"
+  },
+  "label_ratio_high": {
+    "ar": "النسبة أعلى من العادة",
+    "fr": "Ratio plus élevé que d'habitude",
+    "en": "The ratio is higher than usual"
+  },
+  "label_ratio_high_hint": {
+    "ar": "ثبّتي في وزن النوّار ووزن الماء. كان تزاد ماء، النسبة تطلع.",
+    "fr": "Vérifiez le poids des fleurs et de l'eau. De l'eau ajoutée fait monter le ratio.",
+    "en": "Check the flowers and water weights. Added water makes the ratio go up."
+  },
+  "label_ratio_low": {
+    "ar": "النسبة أقل من العادة",
+    "fr": "Ratio plus bas que d'habitude",
+    "en": "The ratio is lower than usual"
+  },
+  "label_ratio_low_hint": {
+    "ar": "ثبّتي في وزن النوّار ووزن الماء، ممكن غلطة في الوزن.",
+    "fr": "Vérifiez le poids des fleurs et de l'eau : peut-être une erreur de pesée.",
+    "en": "Check the flowers and water weights: maybe a weighing mistake."
+  },
+  "label_ratio_usual": {
+    "ar": "العادة متاعك",
+    "fr": "Votre habitude",
+    "en": "Your usual"
+  },
+  "label_ratio_min_limit": {
+    "ar": "أقل حد معقول",
+    "fr": "Minimum normal",
+    "en": "Lowest normal"
+  },
+  "label_ratio_max_limit": {
+    "ar": "أكبر حد معقول",
+    "fr": "Maximum normal",
+    "en": "Highest normal"
+  },
+  "label_orchard": {
+    "ar": "الجنان",
+    "fr": "Le verger",
+    "en": "The orchard"
+  },
+  "label_needs_water": {
+    "ar": "الشجر يستحق الماء",
+    "fr": "Les arbres ont besoin d'eau",
+    "en": "The trees need water"
+  },
+  "label_water_trees": {
+    "ar": "اسقي الشجر.",
+    "fr": "Arrosez les arbres.",
+    "en": "Water the trees."
+  },
+  "label_soil_ok": {
+    "ar": "التربة فيها الماء",
+    "fr": "Le sol est humide",
+    "en": "The soil is moist"
+  },
+  "label_sensor_not_set": {
+    "ar": "الحساس مازال ما تضبطش",
+    "fr": "Le capteur n'est pas encore réglé",
+    "en": "The sensor is not set up yet"
+  },
+  "label_sensor_not_set_hint": {
+    "ar": "اللي ركّب الحساس لازم يضبطو.",
+    "fr": "La personne qui l'a installé doit le régler.",
+    "en": "Whoever installed it must set it up."
+  },
+  "label_no_reading_yet": {
+    "ar": "مازال ما جا حتى قيس",
+    "fr": "Pas encore de mesure",
+    "en": "No reading yet"
+  },
+  "label_soil_moisture": {
+    "ar": "رطوبة التربة",
+    "fr": "Humidité du sol",
+    "en": "Soil moisture"
+  },
+  "label_air_temp": {
+    "ar": "سخانة الهواء",
+    "fr": "Température de l'air",
+    "en": "Air temperature"
+  },
+  "label_air_humidity": {
+    "ar": "رطوبة الهواء",
+    "fr": "Humidité de l'air",
+    "en": "Air humidity"
+  },
+  "label_see_orchard": {
+    "ar": "شوفي الجنان",
+    "fr": "Voir le verger",
+    "en": "See the orchard"
+  },
+  "unit_percent": {
+    "ar": "بالمية",
+    "fr": "pour cent",
+    "en": "percent"
+  },
+  "label_survey_price": {
+    "ar": "حسب البحث الميداني",
+    "fr": "Selon l'enquête de terrain",
+    "en": "From the field survey"
+  },
+  "label_suggested_price": {
+    "ar": "السوم المقترح",
+    "fr": "Prix conseillé",
+    "en": "Suggested price"
+  },
+  "label_no_recent_prices": {
+    "ar": "ما فماش أسوام مسجّلة في السوق في آخر 7 أيام، ما نجموش نقترحو سوم.",
+    "fr": "Aucun prix de souk enregistré ces 7 derniers jours : pas de prix conseillé.",
+    "en": "No souk prices recorded in the last 7 days: no suggested price."
+  }
+}

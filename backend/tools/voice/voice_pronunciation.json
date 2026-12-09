@@ -1,0 +1,14 @@
+{
+  "_comment": "How things are said when the screen spelling is read the wrong way. The screen keeps the .arb text. texts: per language, text key (from the .arb file) -> whole text given to the voice instead. words: per language, word -> spelling given to the voice, everywhere it appears (messages and number pieces).",
+  "texts": {
+    "ar": {
+      "sellOrKeep": "تْبِيعْ وَلّا تْخَلِّي؟"
+    }
+  },
+  "words": {
+    "ar": {
+      "قوارير": "قَوَارِيرْ",
+      "قارورة": "قَارُورَة"
+    }
+  }
+}

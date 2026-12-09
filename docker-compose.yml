@@ -1,0 +1,53 @@
+# QATRA development stack.
+# Production: DATABASE_URL points to the hosted Supabase project and the
+# `postgres` service is not used.
+name: qatra
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-qatra}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-qatra_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-qatra}
+    ports:
+      - "5433:5432"   # 5432 is often taken by a local install
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-qatra}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./infra/mosquitto/acl:/mosquitto/config/acl:ro
+      - ./infra/mosquitto/passwd:/mosquitto/config/passwd:ro
+      - mosquitto-data:/mosquitto/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-qatra}:${POSTGRES_PASSWORD:-qatra_dev_password}@postgres:5432/${POSTGRES_DB:-qatra}
+      MQTT_URL: mqtt://mosquitto:1883
+      PORT: "8090"
+      NODE_ENV: production
+    ports:
+      - "8090:8090"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+
+volumes:
+  pgdata:
+  mosquitto-data:

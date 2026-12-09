@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+**/coverage
+backend/tests
+mobile
+docs
+.env
+.git
