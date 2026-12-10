@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qatra/app.dart';
+import 'package:qatra/features/access/access_screen.dart';
+import 'package:qatra/features/shop/shop_screen.dart';
 import 'package:qatra/core/network/api_exception.dart';
 import 'package:qatra/core/voice/voice_service.dart';
 import 'package:qatra/models/product_type.dart';
@@ -86,6 +88,14 @@ Future<FakeShopRepository> pumpAt(WidgetTester tester, String location, {bool si
 }
 
 void main() {
+  testWidgets('a buyer with no code finds the shop from the first screen', (tester) async {
+    await pumpAt(tester, '/access');
+    expect(find.byType(AccessScreen), findsOneWidget);
+    await tester.tap(find.text('Shop'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ShopScreen), findsOneWidget);
+  });
+
   testWidgets('a buyer orders from the public shop without any code and gets a tracking code', (tester) async {
     final shop = await pumpAt(tester, '/shop');
     expect(find.text('Enter your code'), findsNothing); // public: no login

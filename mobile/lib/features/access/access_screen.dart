@@ -79,6 +79,17 @@ class AccessScreen extends ConsumerWidget {
                       if (code != null) await ctrl.submit(code);
                     },
                   ),
+                  const SizedBox(height: 8),
+                  // Buyers have no code: their way in is the shop (order, pay on pickup, track).
+                  Hear(
+                    voiceKey: 'screen_shop',
+                    child: TextButton.icon(
+                      onPressed: () => context.push('/shop'),
+                      icon: const Icon(Icons.storefront_rounded, size: 26),
+                      label: Text(l.shop, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w600)),
+                      style: TextButton.styleFrom(minimumSize: const Size(44, 48), foregroundColor: QatraColors.green),
+                    ),
+                  ),
                 ]),
               ),
             ),
