@@ -1,0 +1,110 @@
+{
+  "parametres": {
+    "productrices": 40,
+    "distillations": 30,
+    "taux_dilution": 0.1,
+    "dilution_min": 0.05,
+    "dilution_max": 0.4,
+    "rendement": [
+      0.6,
+      1.0
+    ],
+    "cv_rendement": [
+      0.04,
+      0.08
+    ],
+    "debit": [
+      1.5,
+      3.5
+    ],
+    "cv_debit": 0.1,
+    "fleurs": [
+      6.0,
+      18.0
+    ],
+    "erreur_balance_kg": 0.05
+  },
+  "repetitions": 3,
+  "resume": {
+    "Plage fixe du ratio (règle actuelle)": {
+      "auc": [
+        0.334,
+        0.028
+      ],
+      "detection_a_5pct": [
+        0.007,
+        0.009
+      ],
+      "par_niveau": {
+        "5–10 %": 0.044,
+        "10–20 %": 0.0,
+        "20–30 %": 0.0,
+        "30–40 %": 0.0
+      }
+    },
+    "Ratio à 2,5 σ de son historique (règle actuelle)": {
+      "auc": [
+        0.862,
+        0.018
+      ],
+      "detection_a_5pct": [
+        0.655,
+        0.033
+      ],
+      "par_niveau": {
+        "5–10 %": 0.188,
+        "10–20 %": 0.408,
+        "20–30 %": 0.794,
+        "30–40 %": 0.952
+      }
+    },
+    "Ratio + débit apparent (z-scores)": {
+      "auc": [
+        0.948,
+        0.01
+      ],
+      "detection_a_5pct": [
+        0.793,
+        0.036
+      ],
+      "par_niveau": {
+        "5–10 %": 0.31,
+        "10–20 %": 0.696,
+        "20–30 %": 0.934,
+        "30–40 %": 1.0
+      }
+    },
+    "Isolation Forest par productrice (ratio + débit)": {
+      "auc": [
+        0.898,
+        0.007
+      ],
+      "detection_a_5pct": [
+        0.639,
+        0.053
+      ],
+      "par_niveau": {
+        "5–10 %": 0.142,
+        "10–20 %": 0.451,
+        "20–30 %": 0.735,
+        "30–40 %": 0.957
+      }
+    },
+    "Isolation Forest commun, sens « dilution »": {
+      "auc": [
+        0.935,
+        0.014
+      ],
+      "detection_a_5pct": [
+        0.756,
+        0.019
+      ],
+      "par_niveau": {
+        "5–10 %": 0.212,
+        "10–20 %": 0.684,
+        "20–30 %": 0.882,
+        "30–40 %": 0.989
+      }
+    }
+  }
+}

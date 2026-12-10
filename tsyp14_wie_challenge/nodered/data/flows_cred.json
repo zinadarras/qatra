@@ -1,0 +1,6 @@
+{
+  "broker_qatra": {
+    "user": "${MQTT_USER}",
+    "password": "${MQTT_PASSWORD}"
+  }
+}

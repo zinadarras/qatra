@@ -1,0 +1,32 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+node_modules/
+dist/
+.pio/
+.vscode/
+firmware/include/secrets.h
+cartes/
+backend/voix_cache/
+backend/essai.mp3
+firmware/sd/
+firmware-verger/include/secrets.h
+Claude outputs/
+SOTWIS_TN*
+# Node-RED : fichiers créés à l'exécution (flows.json, flows_cred.json et settings.js sont versionnés)
+nodered/data/.config*.json
+nodered/data/.flows*.json.backup
+nodered/data/.flows_cred.json.backup
+nodered/data/node_modules/
+nodered/data/lib/
+nodered/data/context/
+nodered/data/package*.json
+firmware-test/.pio/
+firmware-arduino/*/secrets.h
+# Sorties des scripts .bat (IP, nom du Wi-Fi)
+etat-qatra.txt
+lancer.txt
+materiel.txt
+firmware-arduino/qatra_simple/secrets.h.inutile

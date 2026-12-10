@@ -1,0 +1,336 @@
+/* Qatra — atelier de la productrice.
+   Palette tirée de la poterie de Nabeul (glaçure verte, émail safran) et des trois fleurs.
+   Conçu pour un téléphone, en arabe (RTL), lisible sans savoir bien lire :
+   pictogrammes, gros chiffres, grandes cibles tactiles, voix sur chaque écran. */
+:root {
+  --papier: #f5f7f3;
+  --papier-2: #e9efe9;
+  --encre: #17221e;
+  --encre-2: #4c5b55;
+  --encre-3: #6f7d77;
+  --trait: #cfd9d2;
+  --glacure: #1d5a47;
+  --glacure-fond: #dceae3;
+  --safran: #b7830f;
+  --rose: #b2405f;
+  --geranium: #4f7f2e;
+  --alerte: #a8261c;
+  --alerte-fond: #f7e1de;
+  --ok: #1d6a3a;
+  --surface: #ffffff;
+  --rayon: 14px;
+  --f-texte: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --f-titre: "Aref Ruqaa", "IBM Plex Sans Arabic", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papier: #101815; --papier-2: #1b2722; --encre: #e8eee9; --encre-2: #b3c0ba; --encre-3: #93a19b;
+    --trait: #2f3d37; --glacure: #6fbf9f; --glacure-fond: #1b3a30; --safran: #e0b04a; --rose: #e07d99;
+    --geranium: #92c36c; --alerte: #f08a80; --alerte-fond: #3a1d1a; --ok: #7fd19c; --surface: #17221e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papier: #101815; --papier-2: #1b2722; --encre: #e8eee9; --encre-2: #b3c0ba; --encre-3: #93a19b;
+  --trait: #2f3d37; --glacure: #6fbf9f; --glacure-fond: #1b3a30; --safran: #e0b04a; --rose: #e07d99;
+  --geranium: #92c36c; --alerte: #f08a80; --alerte-fond: #3a1d1a; --ok: #7fd19c; --surface: #17221e;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papier); color: var(--encre); font: 17px/1.6 var(--f-texte); }
+h1, h2 { margin: 0; line-height: 1.3; }
+h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: 12px; }
+a { color: var(--glacure); }
+:focus-visible { outline: 3px solid var(--safran); outline-offset: 2px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.discret { color: var(--encre-3); }
+.petit { font-size: 0.85rem; }
+.centre { text-align: center; }
+.erreur { background: var(--alerte-fond); color: var(--alerte); padding: 10px 14px; border-radius: var(--rayon); }
+.grand-texte { font-size: 1.3rem; font-weight: 600; text-align: center; }
+.vide { text-align: center; color: var(--encre-2); padding: 24px 8px; }
+
+/* --- Cadre de l'atelier -------------------------------------------------- */
+.atelier { max-width: 520px; margin: 0 auto; padding: 16px 16px 48px; display: flex; flex-direction: column; gap: 16px; }
+.ecran-centre { min-height: 90vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; }
+.chargement { display: grid; place-items: center; min-height: 50vh; }
+.chargement svg { animation: tourne 2.4s linear infinite; }
+@keyframes tourne { to { transform: rotate(360deg); } }
+
+.entete-atelier { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 8px; }
+.entete-atelier h1 { font-family: var(--f-titre); font-size: 1.9rem; font-weight: 700; text-align: center; color: var(--glacure); }
+.retour { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); border: 1px solid var(--trait); color: var(--encre); }
+.retour svg { width: 26px; }
+
+/* Haut-parleur : présent sur chaque écran */
+.haut { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--glacure); color: var(--papier); display: grid; place-items: center; flex: none; }
+.haut svg { width: 26px; }
+.haut.grand { width: 64px; height: 64px; }
+.haut.grand svg { width: 34px; }
+
+/* --- Accueil ----------------------------------------------------------- */
+.accueil-tete { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; }
+.accueil-tete p { margin: 0; }
+.prenom { font-family: var(--f-titre); font-size: 2.6rem; font-weight: 700; color: var(--glacure); line-height: 1.1; }
+
+.bandeau { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--rayon); background: var(--surface); border: 1px solid var(--trait); color: var(--encre); text-decoration: none; }
+.bandeau.en-cours { border-color: var(--glacure); background: var(--glacure-fond); font-weight: 600; }
+.bandeau.hors-ligne { color: var(--encre-3); }
+.point { width: 12px; height: 12px; border-radius: 50%; background: var(--encre-3); }
+.point.ok { background: var(--ok); }
+.goutte-anim { width: 14px; height: 20px; margin-inline-start: auto; background: var(--glacure); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; animation: goutte 1.6s ease-in infinite; }
+@keyframes goutte { 0% { transform: translateY(-6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
+
+.conseil { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--rayon); background: var(--glacure-fond); }
+.conseil.stocker { background: color-mix(in srgb, var(--safran) 18%, var(--surface)); }
+.conseil .icone { font-size: 2rem; }
+.conseil p { margin: 0; flex: 1; font-weight: 600; }
+
+.tuiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tuile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 132px; padding: 14px 8px; border-radius: 18px; background: var(--surface); border: 1px solid var(--trait); color: var(--encre); text-decoration: none; text-align: center; }
+.tuile:active { transform: scale(0.98); }
+.tuile.actif { border: 2px solid var(--glacure); background: var(--glacure-fond); }
+.tuile .icone { font-size: 2.6rem; line-height: 1.1; }
+.tuile .titre { font-size: 1.2rem; font-weight: 600; }
+.tuile .detail { font-size: 0.85rem; color: var(--encre-2); }
+.badge { position: absolute; top: 10px; inset-inline-end: 10px; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 15px; background: var(--alerte); color: #fff; font-weight: 700; display: grid; place-items: center; }
+
+/* --- Listes ---------------------------------------------------------------- */
+.liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.carte-ligne { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--rayon); background: var(--surface); border: 1px solid var(--trait); color: var(--encre); text-decoration: none; }
+.carte-ligne.attend { border: 2px solid var(--safran); }
+.carte-ligne .corps { display: flex; flex-direction: column; line-height: 1.3; }
+.carte-ligne .corps b { font-size: 1.15rem; }
+.chiffre { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.chiffre small { font-size: 0.9rem; font-weight: 500; }
+.etat-icone { font-size: 1.6rem; }
+.liste.simple li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--trait); }
+
+/* --- Blocs ------------------------------------------------------------------- */
+.bloc-atelier { background: var(--surface); border: 1px solid var(--trait); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.bloc-atelier h2 { margin: 0; }
+
+.bilan { display: flex; justify-content: center; align-items: center; gap: 18px; padding: 8px 0; }
+.pesee { display: flex; flex-direction: column; align-items: center; min-width: 110px; }
+.pesee b { font-size: 2.4rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pesee small { color: var(--encre-2); }
+.fleche { font-size: 2rem; color: var(--encre-3); }
+
+.alerte { display: flex; gap: 10px; align-items: center; background: var(--alerte-fond); color: var(--alerte); border-radius: var(--rayon); padding: 10px 14px; margin: 0; }
+.alerte p { margin: 0; }
+
+.choix { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.choix.trois { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.choix button, .choix-btn { min-height: 64px; border-radius: var(--rayon); border: 2px solid var(--trait); background: var(--papier); font-size: 1.05rem; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px; }
+.choix-btn span { font-size: 2rem; }
+.choix-btn { min-height: 104px; font-size: 1.2rem; }
+.choix .choisi { border-color: var(--glacure); background: var(--glacure-fond); color: var(--glacure); }
+
+.principal, .secondaire { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 10px 18px; border-radius: var(--rayon); font-weight: 600; font-size: 1.1rem; text-decoration: none; }
+.principal { background: var(--glacure); color: var(--papier); border: 0; }
+.secondaire { background: var(--surface); color: var(--glacure); border: 2px solid var(--glacure); }
+.large { width: 100%; }
+.enorme { min-height: 88px; font-size: 1.4rem; }
+
+/* Compteur – / + */
+.compteur { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; gap: 8px; }
+.compteur button { height: 64px; border-radius: 50%; border: 2px solid var(--glacure); background: var(--surface); color: var(--glacure); font-size: 2rem; line-height: 1; font-weight: 600; }
+.compteur output { text-align: center; font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.compteur output small { font-size: 1rem; font-weight: 500; color: var(--encre-2); }
+
+.volumes, .puces { display: flex; gap: 8px; flex-wrap: wrap; }
+.volumes button, .puces button { flex: 1 1 40%; white-space: nowrap; min-height: 56px; border-radius: var(--rayon); border: 2px solid var(--trait); background: var(--papier); display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 12px; font-weight: 600; }
+.volumes button.choisi, .puces button.choisi { border-color: var(--glacure); background: var(--glacure-fond); color: var(--glacure); }
+.volumes svg { width: auto; color: var(--glacure); }
+
+.ligne-produit { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
+.ligne-produit b { font-size: 1.2rem; }
+.ligne-produit .compteur { grid-column: 1 / -1; }
+.question { font-weight: 600; }
+.carte-soir { display: flex; flex-direction: column; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--trait); }
+.carte-soir p { margin: 0; }
+
+.bouteilles { display: inline-flex; gap: 2px; align-items: flex-end; flex-wrap: wrap; }
+.bouteilles svg { width: 10px; height: 20px; }
+.rangee { display: grid; grid-template-columns: auto auto 1fr auto; gap: 10px; align-items: center; }
+.rangee b { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+
+.resultat { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 18px; background: var(--glacure-fond); }
+.resultat > span { font-size: 2.6rem; }
+.resultat p { margin: 0; flex: 1; }
+.resultat b { font-size: 2rem; color: var(--glacure); }
+.resultat-simple { text-align: center; font-size: 1.3rem; font-weight: 600; color: var(--ok); }
+
+.gros-chiffre { display: flex; flex-direction: column; align-items: center; padding: 18px 0 0; }
+.gros-chiffre b { font-size: 4.4rem; line-height: 1; color: var(--glacure); font-variant-numeric: tabular-nums; }
+.barre-produit { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+.barre { height: 18px; background: var(--papier-2); border-radius: 9px; overflow: hidden; }
+.barre i { display: block; height: 100%; border-radius: 9px; }
+
+.appel { font-size: 1.7rem; text-decoration: none; width: 56px; height: 56px; border-radius: 50%; background: var(--glacure-fond); display: grid; place-items: center; }
+.illustration { display: grid; place-items: center; padding-top: 12px; }
+
+/* Courbe de température */
+.courbe { position: relative; }
+.courbe svg { width: 100%; height: auto; display: block; touch-action: none; direction: ltr; }
+.courbe .bulle { position: absolute; pointer-events: none; background: var(--encre); color: var(--papier); font-size: 0.8rem; padding: 3px 8px; border-radius: 6px; transform: translate(-50%, -130%); white-space: nowrap; }
+
+/* --- Planche d'étiquettes --------------------------------------------------- */
+.planche-page { padding: 16px; }
+.barre-impression { display: flex; gap: 12px; margin-bottom: 16px; }
+.planche { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.etiquette { border: 1px dashed #b9c5be; padding: 10px; text-align: center; break-inside: avoid; background: #fff; color: #17221e; }
+.etiquette img { width: 120px; height: 120px; }
+.etiquette .ar { font-family: var(--f-titre); font-size: 1.3rem; }
+.voir-fiche { display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 999px; background: #dceae3; color: #1d5a47; font-size: 0.85rem; text-decoration: none; }
+@media print {
+  .pas-imprimer { display: none !important; }
+  body { background: #fff; }
+  .planche-page { padding: 0; }
+}
+
+/* --- Fiche publique (QR) ------------------------------------------------- */
+.fiche { max-width: 460px; margin: 0 auto; padding: 36px 20px 48px; }
+.fiche .produit { font-family: var(--f-titre); font-size: 3.4rem; line-height: 1.05; color: var(--c); margin: 6px 0 4px; }
+.fiche.zhar { --c: var(--safran); } .fiche.ward { --c: var(--rose); } .fiche.atarchia { --c: var(--geranium); }
+.fiche .fr { direction: ltr; text-align: right; color: var(--encre-3); font-size: 0.9rem; }
+.fiche .coop { color: var(--encre-2); }
+.fiche section { border-top: 1px solid var(--trait); padding-top: 16px; margin-top: 22px; }
+.goutte { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: center; }
+.fiche dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; }
+.fiche dt { color: var(--encre-3); }
+.fiche dd { margin: 0; }
+.fiche form { display: grid; gap: 10px; margin-top: 12px; }
+.fiche form .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fiche label { display: grid; gap: 4px; font-size: 0.9rem; color: var(--encre-2); }
+.fiche input { font: inherit; background: var(--surface); border: 1px solid var(--trait); border-radius: 8px; padding: 8px 10px; color: inherit; }
+.fiche .note { font-size: 0.8rem; color: var(--encre-3); }
+.fiche .ligne { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.fiche .principal { min-height: 44px; font-size: 1rem; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* --- وين نبيع ------------------------------------------------------------ */
+.barres-souk { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.barres-souk li { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "nom valeur" "barre barre" "qui qui"; gap: 4px 10px; align-items: center; }
+.barres-souk .nom { grid-area: nom; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.barres-souk .valeur { grid-area: valeur; font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.barres-souk .barre { grid-area: barre; height: 14px; background: var(--papier-2); border-radius: 7px; overflow: hidden; }
+.barres-souk .barre i { display: block; height: 100%; border-radius: 7px; }
+.barres-souk .qui { grid-area: qui; }
+.pastille { font-size: 0.75rem; background: var(--glacure); color: var(--papier); border-radius: 999px; padding: 1px 8px; font-weight: 600; }
+.canaux, .calendrier { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.canaux li, .calendrier li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--trait); }
+.canaux li:first-child, .calendrier li:first-child { border-top: 0; }
+.canaux .icone, .calendrier .icone { font-size: 1.6rem; line-height: 1.2; }
+.canaux p, .calendrier p { margin: 2px 0 0; }
+.calendrier li { grid-template-columns: auto 1fr; }
+.calendrier li.pic b { color: var(--safran); }
+.prix-enquete b { color: var(--glacure); }
+
+/* --- متجري ----------------------------------------------------------------- */
+.partage { display: flex; flex-direction: column; gap: 8px; background: var(--glacure-fond); border-radius: 18px; padding: 14px 16px; }
+.partage p { margin: 0; font-weight: 600; }
+.partage code { background: var(--surface); border-radius: 8px; padding: 6px 10px; overflow-wrap: anywhere; text-align: left; }
+.partage .choix a, .partage .choix button { min-height: 48px; font-size: 1rem; }
+.commande-carte, .offre-carte { display: flex; flex-direction: column; gap: 8px; padding: 12px 0 14px; border-top: 1px solid var(--trait); }
+.commande-carte:first-of-type, .offre-carte:first-of-type { border-top: 0; }
+.commande-carte p, .offre-carte p { margin: 0; }
+.commande-carte.nouvelle { background: color-mix(in srgb, var(--safran) 10%, transparent); border-radius: 12px; padding: 12px; border-top: 0; margin-bottom: 6px; }
+.statut { font-size: 0.85rem; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: var(--papier-2); }
+.statut.nouvelle { background: var(--safran); color: var(--surface); }
+.statut.ok { background: var(--glacure-fond); color: var(--glacure); }
+.message { font-style: italic; color: var(--encre-2); }
+.historique summary { cursor: pointer; padding: 10px 0; color: var(--encre-2); font-weight: 600; }
+.offre-carte.inactive { opacity: 0.6; }
+.interrupteur { border-radius: 999px; border: 2px solid var(--trait); background: var(--papier); padding: 6px 14px; font-weight: 600; min-height: 40px; }
+.interrupteur.on { border-color: var(--glacure); background: var(--glacure); color: var(--papier); }
+
+/* --- Boutique publique ------------------------------------------------------ */
+.boutique { max-width: 560px; margin: 0 auto; padding: 28px 16px 48px; display: flex; flex-direction: column; gap: 18px; }
+.boutique header h1 { font-family: var(--f-titre); font-size: 2.2rem; color: var(--glacure); line-height: 1.2; margin: 4px 0; }
+.boutique .coop { color: var(--encre-3); margin: 0; }
+.boutique .fr { direction: ltr; text-align: right; color: var(--encre-2); font-size: 0.92rem; margin: 0; }
+.catalogue { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.produit-carte { background: var(--surface); border: 1px solid var(--trait); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.produit-carte p { margin: 0; }
+.entete-produit { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+.entete-produit h2 { font-family: var(--f-titre); font-size: 1.7rem; color: var(--c); }
+.produit-carte.zhar { --c: var(--safran); } .produit-carte.ward { --c: var(--rose); } .produit-carte.atarchia { --c: var(--geranium); }
+.produit-carte .prix b { font-size: 1.8rem; font-variant-numeric: tabular-nums; }
+.form-commande { display: flex; flex-direction: column; gap: 10px; padding-top: 8px; border-top: 1px solid var(--trait); margin-top: 6px; }
+.form-commande label { display: grid; gap: 4px; font-size: 0.92rem; color: var(--encre-2); }
+.form-commande input, .form-commande textarea { font: inherit; background: var(--papier); border: 1px solid var(--trait); border-radius: 10px; padding: 10px 12px; color: inherit; min-height: 48px; }
+.form-commande .total { font-size: 1.1rem; }
+.boutique .note { font-size: 0.8rem; color: var(--encre-3); margin: 0; }
+.confirmation { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 20px; }
+.confirmation h1 { font-family: var(--f-titre); font-size: 2rem; color: var(--glacure); }
+.confirmation p { margin: 0; }
+.confirmation .code { font-size: 1.7rem; font-weight: 700; letter-spacing: 0.06em; color: var(--glacure); }
+.etapes-suivi { list-style: none; display: flex; gap: 6px; padding: 0; margin: 6px 0; flex-wrap: wrap; justify-content: center; }
+.etapes-suivi li { font-size: 0.82rem; padding: 4px 10px; border-radius: 999px; background: var(--papier-2); color: var(--encre-3); }
+.etapes-suivi li.fait { background: var(--glacure-fond); color: var(--glacure); font-weight: 600; }
+
+/* أرضي : humidité du verger et analyse de sol */
+.ligne-titre { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.jauge-sol { display: flex; align-items: center; gap: 16px; }
+.jauge-sol .grand-chiffre { font-size: 2.6rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--glacure); min-width: 3.5ch; }
+.humidite.sec .grand-chiffre, .humidite.sec .etat-sol { color: var(--alerte); }
+.jauge-sol p { margin: 2px 0 0; }
+.barre-sol { position: relative; display: flex; height: 14px; border-radius: 999px; overflow: hidden; }
+.barre-sol .zone.sec { background: var(--alerte-fond); }
+.barre-sol .zone.bon { background: var(--glacure-fond); }
+.barre-sol .zone.trop { background: var(--papier-2); }
+.barre-sol .curseur { position: absolute; top: -3px; bottom: -3px; width: 4px; margin-inline-start: -2px; background: var(--encre); border-radius: 2px; }
+.feu { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-weight: 700; color: var(--surface); flex: none; }
+.feu.vert { background: var(--ok); }
+.feu.orange { background: var(--safran); }
+.feu.rouge { background: var(--alerte); }
+.criteres { list-style: none; margin: 0; padding: 0; }
+.criteres li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; padding: 10px 0; border-top: 1px solid var(--trait); }
+.criteres li:first-child { border-top: 0; }
+.criteres li p { margin: 4px 0 0; }
+.criteres .valeur { font-variant-numeric: tabular-nums; font-weight: 600; }
+.avertissement { background: var(--alerte-fond); color: var(--alerte); border-radius: 10px; padding: 8px 12px; margin: 0; }
+
+/* Entrée par code : grand pavé de chiffres */
+.ou { margin: 4px 0 -4px; color: var(--encre-3); }
+.bouton-code { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 1.05rem; padding: 14px 22px; }
+.code-ecran { justify-content: flex-start; padding-top: 32px; }
+.cases-code { display: flex; gap: 6px; }
+.cases-code span { width: 34px; height: 46px; border: 2px solid var(--trait); border-radius: 10px; display: grid; place-items: center; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--surface); }
+.cases-code span.pleine { border-color: var(--glacure); }
+.cases-code span.groupe { margin-left: 10px; }
+.cases-code.secoue { animation: secoue 0.35s; }
+@keyframes secoue { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.pave { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: min(100%, 320px); }
+.pave button { height: 68px; border-radius: 16px; border: 1px solid var(--trait); background: var(--surface); color: var(--encre); font-size: 1.8rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
+.pave button:active { background: var(--glacure-fond); }
+.pave button.effacer { background: var(--papier-2); }
+@media (prefers-reduced-motion: reduce) { .cases-code.secoue { animation: none; } }
+.bouton-code .icone-code { font-size: 1.6rem; }
+
+/* Avis : pas de voix arabe dans ce navigateur */
+.avis-voix { position: fixed; z-index: 20; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); margin-inline: auto; max-width: 480px;
+  display: flex; align-items: center; gap: 10px; background: var(--encre); color: var(--papier); border-radius: var(--rayon); padding: 10px 12px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.25); }
+.avis-voix p { margin: 0; flex: 1; }
+.avis-voix button { background: transparent; border: 0; color: inherit; font-size: 1.2rem; cursor: pointer; }
+
+/* خروج */
+.sortir { align-self: center; margin-top: 8px; padding: 10px 22px; }
+.confirmer-sortie { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: var(--surface);
+  border: 1px solid var(--trait); border-radius: 18px; padding: 14px; }
+.confirmer-sortie p { margin: 0; }
+.confirmer-sortie .boutons { grid-column: 1 / -1; display: flex; gap: 10px; }
+.confirmer-sortie .boutons button { flex: 1; }
+
+.humidite.attendre_pluie .grand-chiffre, .humidite.attendre_pluie .etat-sol { color: var(--glacure); }
+.chiffres-meteo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; text-align: center; }
+.chiffres-meteo div { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 8px 4px; display: flex; flex-direction: column; }
+.chiffres-meteo span { font-size: 1.4rem; }
+.chiffres-meteo b { font-size: 1.6rem; }
+.chiffres-meteo small { font-size: 0.8rem; color: var(--encre-2); }
+.chiffres-meteo .actif { border-color: var(--glacure); background: var(--glacure-fond); }

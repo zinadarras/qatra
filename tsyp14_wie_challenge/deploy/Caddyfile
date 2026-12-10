@@ -1,0 +1,24 @@
+# Qatra — serveur web de production (HTTPS automatique par Let's Encrypt).
+# DOMAIN vient de deploy/.env (ex. qatra.duckdns.org) ; le domaine doit pointer vers l'IP du serveur
+# et les ports 80 et 443 doivent être ouverts.
+{$DOMAIN} {
+	encode gzip
+
+	# API : /api/... → backend FastAPI (le préfixe /api est retiré)
+	handle_path /api/* {
+		reverse_proxy backend:8000
+	}
+
+	# Interface compilée (React) ; toute autre adresse renvoie index.html (routes de l'appli)
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}

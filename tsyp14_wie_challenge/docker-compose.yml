@@ -1,0 +1,107 @@
+# Qatra — Smart Distillation & Women Market Access
+# Lancement : docker compose up --build
+#   - API          : http://localhost:8000/docs
+#   - Interface    : http://localhost:5173
+#   - Broker MQTT  : localhost:1883
+#   - Node-RED     : http://localhost:1880 (éditeur) · http://localhost:1880/ui (tableau de bord)
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-zhar}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-zhar}
+      POSTGRES_DB: ${POSTGRES_DB:-zhar}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-zhar}"]
+      interval: 5s
+      retries: 10
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    ports:
+      - "1883:1883"
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-zhar}:${POSTGRES_PASSWORD:-zhar}@db:5432/${POSTGRES_DB:-zhar}
+      MQTT_HOST: mqtt
+      MQTT_PORT: 1883
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:5173}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      KOBO_SERVER: ${KOBO_SERVER:-https://kf.kobotoolbox.org}
+      KOBO_TOKEN: ${KOBO_TOKEN:-}
+      KOBO_ASSET_PRODUCTRICE: ${KOBO_ASSET_PRODUCTRICE:-}
+      KOBO_ASSET_ACHETEUR: ${KOBO_ASSET_ACHETEUR:-}
+      AZURE_SPEECH_KEY: ${AZURE_SPEECH_KEY:-}
+      AZURE_SPEECH_REGION: ${AZURE_SPEECH_REGION:-westeurope}
+      VOIX_NOM: ${VOIX_NOM:-ar-TN-ReemNeural}
+      VOIX_CACHE: /data/voix
+    volumes:
+      - voix:/data/voix
+    depends_on:
+      db:
+        condition: service_healthy
+      mqtt:
+        condition: service_started
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+
+  # Tableau de bord MQTT du matériel (docs/nodered.md) : observe et commande, n'écrit pas en base
+  nodered:
+    build: ./nodered
+    environment:
+      MQTT_HOST: mqtt
+      MQTT_USER: ${MQTT_USER:-}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:-}
+      BOITIER_ID: ${DEVICE_ID:-ktr-001}
+      TEMP_MAX_C: ${TEMP_MAX_C:-45}
+      TZ: Africa/Tunis
+    volumes:
+      - ./nodered/data:/data
+    depends_on:
+      - mqtt
+    ports:
+      - "1880:1880"
+
+  # Simulateur de boîtier « قطّار ذكي » (tant que le matériel n'est pas reçu)
+  # docker compose --profile sim up simulator
+  simulator:
+    build: ./simulator
+    profiles: ["sim"]
+    environment:
+      MQTT_HOST: mqtt
+      DEVICE_ID: ${DEVICE_ID:-ktr-001}
+    depends_on:
+      - mqtt
+
+  # Capteur d'humidité du verger simulé : docker compose --profile sim run --rm verger
+  verger:
+    build: ./simulator
+    profiles: ["sim"]
+    entrypoint: ["python", "-u", "simulateur_verger.py"]
+    environment:
+      MQTT_HOST: mqtt
+      CAPTEUR_ID: vrg-001
+    depends_on:
+      - mqtt
+
+volumes:
+  pgdata:
+  voix:

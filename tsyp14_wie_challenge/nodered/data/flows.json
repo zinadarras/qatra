@@ -1,0 +1,1286 @@
+[
+  {
+    "id": "flow_qatra",
+    "type": "tab",
+    "label": "Qatra — boîtier & verger",
+    "disabled": false,
+    "info": "Tableau de bord Qatra (docs/nodered.md).\n\nNode-RED **observe** et **commande** : il n'écrit jamais en base. Le backend FastAPI reste la source de vérité (ratio, anomalies, fiches QR)."
+  },
+  {
+    "id": "broker_qatra",
+    "type": "mqtt-broker",
+    "name": "Mosquitto Qatra",
+    "broker": "${MQTT_HOST}",
+    "port": "1883",
+    "clientid": "qatra-nodered",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "30",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "ui_tab_ktr",
+    "type": "ui_tab",
+    "name": "قطّار ذكي — boîtier",
+    "icon": "dashboard",
+    "order": 1,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "ui_tab_vrg",
+    "type": "ui_tab",
+    "name": "Verger",
+    "icon": "fa-leaf",
+    "order": 2,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "ui_tab_test",
+    "type": "ui_tab",
+    "name": "Test matériel",
+    "icon": "fa-wrench",
+    "order": 3,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "ui_tab_journal",
+    "type": "ui_tab",
+    "name": "Journal MQTT",
+    "icon": "fa-list",
+    "order": 4,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "g_etat",
+    "type": "ui_group",
+    "name": "État du boîtier",
+    "tab": "ui_tab_ktr",
+    "order": 1,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "g_live",
+    "type": "ui_group",
+    "name": "Mesures en direct",
+    "tab": "ui_tab_ktr",
+    "order": 2,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "g_cmd",
+    "type": "ui_group",
+    "name": "Commandes vers le boîtier",
+    "tab": "ui_tab_ktr",
+    "order": 3,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "g_dist",
+    "type": "ui_group",
+    "name": "Distillation",
+    "tab": "ui_tab_ktr",
+    "order": 4,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "g_journal",
+    "type": "ui_group",
+    "name": "30 derniers messages (tous les boîtiers)",
+    "tab": "ui_tab_journal",
+    "order": 1,
+    "disp": true,
+    "width": "18",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "g_vrg",
+    "type": "ui_group",
+    "name": "Capteur du verger",
+    "tab": "ui_tab_vrg",
+    "order": 1,
+    "disp": true,
+    "width": "12",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "g_test",
+    "type": "ui_group",
+    "name": "Firmware de test (zhar/test/#)",
+    "tab": "ui_tab_test",
+    "order": 1,
+    "disp": true,
+    "width": "12",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "f_init",
+    "type": "function",
+    "z": "flow_qatra",
+    "name": "boîtier par défaut",
+    "func": "const id = env.get('BOITIER_ID') || 'ktr-001';\nflow.set('boitier', id);\nreturn { payload: id };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 60,
+    "wires": [
+      [
+        "ui_choix_boitier"
+      ]
+    ]
+  },
+  {
+    "id": "inj_init",
+    "type": "inject",
+    "z": "flow_qatra",
+    "name": "au démarrage",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 130,
+    "y": 60,
+    "wires": [
+      [
+        "f_init"
+      ]
+    ]
+  },
+  {
+    "id": "ui_choix_boitier",
+    "type": "ui_dropdown",
+    "z": "flow_qatra",
+    "name": "",
+    "label": "Boîtier affiché",
+    "tooltip": "",
+    "place": "Choisir",
+    "group": "g_etat",
+    "order": 1,
+    "width": 6,
+    "height": 1,
+    "passthru": false,
+    "multiple": false,
+    "options": [
+      {
+        "label": "ktr-001 (productrice A)",
+        "value": "ktr-001",
+        "type": "str"
+      },
+      {
+        "label": "ktr-002 (productrice B)",
+        "value": "ktr-002",
+        "type": "str"
+      }
+    ],
+    "payload": "",
+    "topic": "",
+    "topicType": "str",
+    "className": "",
+    "x": 560,
+    "y": 60,
+    "wires": [
+      [
+        "f_choix"
+      ]
+    ]
+  },
+  {
+    "id": "f_choix",
+    "type": "function",
+    "z": "flow_qatra",
+    "name": "changer de boîtier",
+    "func": "flow.set('boitier', msg.payload);\nflow.set('tare', null);\nflow.set('session', null);\nnode.status({ fill: 'blue', shape: 'dot', text: msg.payload });\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 780,
+    "y": 60,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "mqtt_ktr",
+    "type": "mqtt in",
+    "z": "flow_qatra",
+    "name": "boîtiers (montant)",
+    "topic": "zhar/ktr/+/up/#",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "broker_qatra",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 180,
+    "wires": [
+      [
+        "f_aiguillage"
+      ]
+    ]
+  },
+  {
+    "id": "f_aiguillage",
+    "type": "function",
+    "z": "flow_qatra",
+    "name": "aiguillage par type",
+    "func": "// zhar/ktr/<boitier>/up/<type>  →  une sortie par type de message\nconst p = msg.topic.split('/');\nconst id = p[2], type = p[4];\nconst choisi = flow.get('boitier') || 'ktr-001';\nconst sorties = [null, null, null, null, null, null];\n\n// Journal : tous les boîtiers, sauf le flux live (trop bavard)\nif (type !== 'live') {\n    let j = flow.get('journal') || [];\n    j.unshift({\n        heure: new Date().toLocaleTimeString('fr-FR'),\n        boitier: id, type: type,\n        data: JSON.stringify(msg.payload)\n    });\n    j = j.slice(0, 30);\n    flow.set('journal', j);\n    sorties[5] = { payload: j };\n}\nif (id !== choisi) return sorties;   // un autre boîtier : seulement le journal\n\nmsg.boitier = id;\nconst i = { status: 0, live: 1, telemetry: 2, session: 3, tare: 4 }[type];\nif (i !== undefined) sorties[i] = msg;\nreturn sorties;",
+    "outputs": 6,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 180,
+    "wires": [
+      [
+        "f_status"
+      ],
+      [
+        "f_live"
+      ],
+      [
+        "f_telemetry"
+      ],
+      [
+        "f_session"
+      ],
+      [
+        "f_tare"
+      ],
+      [
+        "ui_journal"
+      ]
+    ]
+  },
+  {
+    "id": "f_status",
+    "type": "function",
+    "z": "flow_qatra",
+    "name": "status → texte",
+    "func": "const d = msg.payload || {};\nmsg.payload = d.online ? `🟢 en ligne · fw ${d.fw || '?'}` : '🔴 hors ligne';\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 640,
+    "y": 120,
+    "wires": [
+      [
+        "ui_connexion"
+      ]
+    ]
+  },
+  {
+    "id": "ui_connexion",
+    "type": "ui_text",
+    "z": "flow_qatra",
+    "group": "g_etat",
+    "order": 2,
+    "width": 6,
+    "height": 1,
+    "name": "",
+    "label": "Connexion",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": "",
+    "color": "#000000",
+    "x": 880,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "f_live",
+    "type": "function",
+    "z": "flow_qatra",
+    "name": "live → jauges",
+    "func": "// up/live (firmware 0.3, toutes les 2 s) : jauges, courbe, infos\nconst d = msg.payload || {};\nconst NOMS = { zhar: 'زهر', ward: 'ورد', atarchia: 'عطرشية' };\nconst etat = d.etat === 'distillation'\n    ? `🔥 distillation · ${NOMS[d.produit] || d.produit || ''}`\n    : '💤 au repos';\nconst infos = [];\nif (d.rssi !== undefined) infos.push(`${d.rssi} dBm`);\nif (d.attente) infos.push(`${d.attente} en attente`);\ninfos.push(`${Math.round((d.uptime_s || 0) / 60)} min`);\nnode.status({ fill: 'green', shape: 'dot', text: new Date().toLocaleTimeString('fr-FR') });\nreturn [\n    d.poids_kg === null || d.poids_kg === undefined ? null : { payload: d.poids_kg },\n    d.temp_c === null || d.temp_c === undefined ? null : { payload: d.temp_c },\n    d.temp_c === null || d.temp_c === undefined ? null : { topic: 'eau (live)', payload: d.temp_c },\n    { payload: etat },\n    { payload: infos.join(' · ') },\n    { payload: '✅ ' + new Date().toLocaleTimeString('fr-FR') }\n];",
+    "outputs": 6,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 640,
+    "y": 200,
+    "wires": [
+      [
+        "ui_poids"
+      ],
+      [
+        "ui_temp"
+      ],
+      [
+        "ui_chart"
+      ],
+      [
+        "ui_etat"
+      ],
+      [
+        "ui_infos"
+      ],
+      [
+        "ui_derniere"
+      ]
+    ]
+  },
+  {
+    "id": "ui_poids",
+    "type": "ui_gauge",
+    "z": "flow_qatra",
+    "name": "",
+    "group": "g_live",
+    "order": 1,
+    "width": 3,
+    "height": 3,
+    "gtype": "gage",
+    "title": "Balance",
+    "label": "kg",
+    "format": "{{value}}",
+    "min": 0,
+    "max": 30,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 900,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "ui_temp",
+    "type": "ui_gauge",
+    "z": "flow_qatra",
+    "name": "",
+    "group": "g_live",
+    "order": 2,
+    "width": 3,
+    "height": 3,
+    "gtype": "gage",
+    "title": "Eau de refroidissement",
+    "label": "°C",
+    "format": "{{value}}",
+    "min": 0,
+    "max": 80,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "35",
+    "seg2": "45",
+    "diff": false,
+    "className": "",
+    "x": 900,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "ui_etat",
+    "type": "ui_text",
+    "z": "flow_qatra",
+    "group": "g_etat",
+    "order": 3,
+    "width": 6,
+    "height": 1,
+    "name": "",
+    "label": "État",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": "",
+    "color": "#000000",
+    "x": 900,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "ui_infos",
+    "type": "ui_text",
+    "z": "flow_qatra",
+    "group": "g_etat",
+    "order": 4,
+    "width": 6,
+    "height": 1,
+    "name": "",
+    "label": "Wi-Fi · allumé depuis",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": "",
+    "color": "#000000",
+    "x": 900,
+    "y": 280,
+    "wires": []
+  },
+  {
+    "id": "ui_derniere",
+    "type": "ui_text",
+    "z": "flow_qatra",
+    "group": "g_etat",
+    "order": 5,
+    "width": 6,
+    "height": 1,
+    "name": "",
+    "label": "Dernière donnée",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": "",
+    "color": "#000000",
+    "x": 900,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "ui_chart",
+    "type": "ui_chart",
+    "z": "flow_qatra",
+    "name": "",
+    "group": "g_live",
+    "order": 3,
+    "width": 6,
+    "height": 5,
+    "label": "Température de l'eau (°C)",
+    "chartType": "line",
+    "legend": "true",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "en attente du boîtier",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "80",
+    "removeOlder": "2",
+    "removeOlderPoints": "",
+    "removeOlderUnit": "3600",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#1f77b4",
+      "#d62728",
+      "#ff7f0e",
+      "#2ca02c",
+      "#98df8a",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "x": 1150,
+    "y": 220,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f_telemetry",
+    "type": "function",
+    "z": "flow_qatra",
+    "name": "telemetry → courbe + alerte",
+    "func": "// up/telemetry : mesure officielle (1/min pendant la distillation), celle que garde le backend\nconst t = (msg.payload || {}).temp_c;\nconst seuil = Number(env.get('TEMP_MAX_C') || 45);\nif (t === null || t === undefined) {\n    return [null, { topic: '⚠️ Sonde', payload: 'Sonde DS18B20 débranchée ?' }];\n}\nconst alerte = t > seuil\n    ? { topic: '🌡️ بدّلي الماء', payload: `Eau de refroidissement à ${t} °C (seuil ${seuil} °C)` }\n    : null;\nreturn [{ topic: 'mesure (1/min)', payload: t }, alerte];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 640,
+    "y": 360,
+    "wires": [
+      [
+        "ui_chart"
+      ],
+      [
+        "ui_toast"
+      ]
+    ]
+  },
+  {
+    "id": "ui_toast",
+    "type": "ui_toast",
+    "z": "flow_qatra",
+    "position": "top right",
+    "displayTime": "8",
+    "highlight": "",
+    "sendall": true,
+    "outputs": 0,
+    "ok": "OK",
+    "cancel": "",
+    "raw": false,
+    "className": "",
+    "topic": "",
+    "name": "Notification",
+    "x": 1150,
+    "y": 400,
+    "wires": []
+  },
+  {
+    "id": "f_session",
+    "type": "function",
+    "z": "flow_qatra",
+    "name": "session → distillation",
+    "func": "// up/session : début et fin de distillation\nconst d = msg.payload || {};\nconst NOMS = { zhar: 'زهر', ward: 'ورد', atarchia: 'عطرشية' };\nif (d.event === 'start') {\n    flow.set('session', { produit: d.produit, fleurs: d.poids_fleurs_kg, debut: Date.now() });\n    const txt = `${d.poids_fleurs_kg} kg de fleurs · ${NOMS[d.produit] || d.produit}`;\n    return [{ payload: '🔥 ' + txt }, { payload: '—' },\n            { topic: 'Distillation commencée', payload: txt }];\n}\nif (d.event === 'end') {\n    const s = flow.get('session') || {};\n    const tare = flow.get('tare');\n    const brut = d.poids_brut_kg !== undefined ? d.poids_brut_kg : d.poids_eau_kg;\n    const eau = d.poids_brut_kg !== undefined && tare != null ? brut - tare : brut;\n    let ratio = '—';\n    if (s.fleurs && eau !== undefined) ratio = (eau / s.fleurs).toFixed(2) + ' L/kg';\n    const duree = s.debut ? Math.round((Date.now() - s.debut) / 60000) + ' min' : '?';\n    flow.set('session', null);\n    const txt = `eau ${eau !== undefined ? eau.toFixed(2) : '?'} kg · ${duree}`;\n    return [{ payload: '✅ terminée — ' + txt },\n            { payload: ratio + (tare == null ? ' (tare inconnue)' : '') },\n            { topic: 'Distillation terminée', payload: `${txt} · ratio ${ratio}` }];\n}\nreturn null;",
+    "outputs": 3,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 640,
+    "y": 440,
+    "wires": [
+      [
+        "ui_session"
+      ],
+      [
+        "ui_ratio"
+      ],
+      [
+        "ui_toast"
+      ]
+    ]
+  },
+  {
+    "id": "ui_session",
+    "type": "ui_text",
+    "z": "flow_qatra",
+    "group": "g_dist",
+    "order": 1,
+    "width": 6,
+    "height": 2,
+    "name": "",
+    "label": "Distillation",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": "",
+    "color": "#000000",
+    "x": 900,
+    "y": 440,
+    "wires": []
+  },
+  {
+    "id": "ui_ratio",
+    "type": "ui_text",
+    "z": "flow_qatra",
+    "group": "g_dist",
+    "order": 2,
+    "width": 6,
+    "height": 1,
+    "name": "",
+    "label": "Ratio estimé",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": "",
+    "color": "#000000",
+    "x": 900,
+    "y": 480,
+    "wires": []
+  },
+  {
+    "id": "f_tare",
+    "type": "function",
+    "z": "flow_qatra",
+    "name": "tare → contenant",
+    "func": "const p = (msg.payload || {}).poids_kg;\nflow.set('tare', p);\nreturn { payload: p + ' kg' };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 640,
+    "y": 520,
+    "wires": [
+      [
+        "ui_tare_txt"
+      ]
+    ]
+  },
+  {
+    "id": "ui_tare_txt",
+    "type": "ui_text",
+    "z": "flow_qatra",
+    "group": "g_dist",
+    "order": 3,
+    "width": 6,
+    "height": 1,
+    "name": "",
+    "label": "Contenant vide",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": "",
+    "color": "#000000",
+    "x": 900,
+    "y": 520,
+    "wires": []
+  },
+  {
+    "id": "ui_journal",
+    "type": "ui_template",
+    "z": "flow_qatra",
+    "group": "g_journal",
+    "name": "journal",
+    "order": 1,
+    "width": 18,
+    "height": 14,
+    "format": "<table style=\"width:100%;font-size:12px\">\n  <tr><th align=left>heure</th><th align=left>boîtier</th><th align=left>type</th><th align=left>message</th></tr>\n  <tr ng-repeat=\"l in msg.payload\">\n    <td>{{l.heure}}</td><td>{{l.boitier}}</td><td>{{l.type}}</td>\n    <td style=\"font-family:monospace;word-break:break-all\">{{l.data}}</td>\n  </tr>\n</table>",
+    "storeOutMessages": true,
+    "fwdInMessages": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 640,
+    "y": 600,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ui_btn_tare",
+    "type": "ui_button",
+    "z": "flow_qatra",
+    "name": "",
+    "group": "g_cmd",
+    "order": 1,
+    "width": 6,
+    "height": 1,
+    "passthru": false,
+    "label": "⚖️ Peser le contenant vide (وزني البيدون)",
+    "tooltip": "La balance doit porter le contenant vide",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "payload": "{\"action\":\"tare\"}",
+    "payloadType": "json",
+    "topic": "",
+    "topicType": "str",
+    "x": 190,
+    "y": 700,
+    "wires": [
+      [
+        "f_cmd"
+      ]
+    ]
+  },
+  {
+    "id": "ui_btn_buzz",
+    "type": "ui_button",
+    "z": "flow_qatra",
+    "name": "",
+    "group": "g_cmd",
+    "order": 2,
+    "width": 6,
+    "height": 1,
+    "passthru": false,
+    "label": "🔔 Test buzzer + voix",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "payload": "{\"audio\":11,\"buzzer\":true}",
+    "payloadType": "json",
+    "topic": "",
+    "topicType": "str",
+    "x": 160,
+    "y": 740,
+    "wires": [
+      [
+        "f_cmd"
+      ]
+    ]
+  },
+  {
+    "id": "ui_audio",
+    "type": "ui_dropdown",
+    "z": "flow_qatra",
+    "name": "",
+    "label": "Jouer un message",
+    "tooltip": "",
+    "place": "Choisir",
+    "group": "g_cmd",
+    "order": 3,
+    "width": 6,
+    "height": 1,
+    "passthru": false,
+    "multiple": false,
+    "options": [
+      {
+        "label": "01 — بدينا تقطيرة الزهر",
+        "value": 1,
+        "type": "num"
+      },
+      {
+        "label": "02 — بدينا تقطيرة الورد",
+        "value": 2,
+        "type": "num"
+      },
+      {
+        "label": "03 — بدينا تقطيرة العطرشية",
+        "value": 3,
+        "type": "num"
+      },
+      {
+        "label": "04 — بدّلي الماء، الماء سخون",
+        "value": 4,
+        "type": "num"
+      },
+      {
+        "label": "05 — حطّي الماء على الميزان",
+        "value": 5,
+        "type": "num"
+      },
+      {
+        "label": "06 — تسجّل الماء",
+        "value": 6,
+        "type": "num"
+      },
+      {
+        "label": "07 — حطّي الفلور على الميزان",
+        "value": 7,
+        "type": "num"
+      },
+      {
+        "label": "08 — ما فماش كونكسيون",
+        "value": 8,
+        "type": "num"
+      },
+      {
+        "label": "09 — شوفي التليفون باش تقرري",
+        "value": 9,
+        "type": "num"
+      },
+      {
+        "label": "10 — اسقي الشجر",
+        "value": 10,
+        "type": "num"
+      },
+      {
+        "label": "11 — عاودي من فضلك",
+        "value": 11,
+        "type": "num"
+      },
+      {
+        "label": "12 — تسجّل وزن البيدون",
+        "value": 12,
+        "type": "num"
+      },
+      {
+        "label": "13 — جاتك طلبية جديدة",
+        "value": 13,
+        "type": "num"
+      }
+    ],
+    "payload": "",
+    "topic": "",
+    "topicType": "str",
+    "className": "",
+    "x": 160,
+    "y": 780,
+    "wires": [
+      [
+        "f_audio"
+      ]
+    ]
+  },
+  {
+    "id": "f_audio",
+    "type": "function",
+    "z": "flow_qatra",
+    "name": "piste → commande",
+    "func": "msg.payload = { audio: Number(msg.payload) };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 370,
+    "y": 780,
+    "wires": [
+      [
+        "f_cmd"
+      ]
+    ]
+  },
+  {
+    "id": "f_cmd",
+    "type": "function",
+    "z": "flow_qatra",
+    "name": "vers zhar/ktr/<id>/down/cmd",
+    "func": "const id = flow.get('boitier') || 'ktr-001';\nmsg.topic = `zhar/ktr/${id}/down/cmd`;\nnode.status({ fill: 'blue', shape: 'ring', text: JSON.stringify(msg.payload) });\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 600,
+    "y": 740,
+    "wires": [
+      [
+        "mqtt_cmd"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt_cmd",
+    "type": "mqtt out",
+    "z": "flow_qatra",
+    "name": "commande (descendant)",
+    "topic": "",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "broker_qatra",
+    "x": 860,
+    "y": 740,
+    "wires": []
+  },
+  {
+    "id": "mqtt_vrg",
+    "type": "mqtt in",
+    "z": "flow_qatra",
+    "name": "capteurs du verger",
+    "topic": "zhar/vrg/+/up/mesure",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "broker_qatra",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 880,
+    "wires": [
+      [
+        "f_vrg"
+      ]
+    ]
+  },
+  {
+    "id": "f_vrg",
+    "type": "function",
+    "z": "flow_qatra",
+    "name": "mesure → jauges",
+    "func": "const d = msg.payload || {};\nconst id = msg.topic.split('/')[2];\nconst v = (x) => (x === null || x === undefined ? null : { payload: x });\nconst retard = d.retard_min ? ` (mesure d'il y a ${d.retard_min} min)` : '';\nreturn [v(d.sol_pct), v(d.t_air), v(d.h_air), v(d.batt_v),\n        { payload: `${id} · ${new Date().toLocaleTimeString('fr-FR')}${retard}` }];",
+    "outputs": 5,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 880,
+    "wires": [
+      [
+        "ui_sol"
+      ],
+      [
+        "ui_tair"
+      ],
+      [
+        "ui_hair"
+      ],
+      [
+        "ui_batt"
+      ],
+      [
+        "ui_vrg_txt"
+      ]
+    ]
+  },
+  {
+    "id": "ui_sol",
+    "type": "ui_gauge",
+    "z": "flow_qatra",
+    "name": "",
+    "group": "g_vrg",
+    "order": 1,
+    "width": 3,
+    "height": 3,
+    "gtype": "gage",
+    "title": "Humidité du sol",
+    "label": "%",
+    "format": "{{value}}",
+    "min": 0,
+    "max": 100,
+    "colors": [
+      "#ca3838",
+      "#00b500",
+      "#1f77b4"
+    ],
+    "seg1": "18",
+    "seg2": "40",
+    "diff": false,
+    "className": "",
+    "x": 640,
+    "y": 840,
+    "wires": []
+  },
+  {
+    "id": "ui_tair",
+    "type": "ui_gauge",
+    "z": "flow_qatra",
+    "name": "",
+    "group": "g_vrg",
+    "order": 2,
+    "width": 3,
+    "height": 3,
+    "gtype": "gage",
+    "title": "Air",
+    "label": "°C",
+    "format": "{{value}}",
+    "min": 0,
+    "max": 50,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 640,
+    "y": 880,
+    "wires": []
+  },
+  {
+    "id": "ui_hair",
+    "type": "ui_gauge",
+    "z": "flow_qatra",
+    "name": "",
+    "group": "g_vrg",
+    "order": 3,
+    "width": 3,
+    "height": 3,
+    "gtype": "gage",
+    "title": "Humidité de l'air",
+    "label": "%",
+    "format": "{{value}}",
+    "min": 0,
+    "max": 100,
+    "colors": [
+      "#e6e600",
+      "#00b500",
+      "#1f77b4"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 640,
+    "y": 920,
+    "wires": []
+  },
+  {
+    "id": "ui_batt",
+    "type": "ui_gauge",
+    "z": "flow_qatra",
+    "name": "",
+    "group": "g_vrg",
+    "order": 4,
+    "width": 3,
+    "height": 3,
+    "gtype": "gage",
+    "title": "Batterie",
+    "label": "V",
+    "format": "{{value}}",
+    "min": 3,
+    "max": 4.2,
+    "colors": [
+      "#ca3838",
+      "#e6e600",
+      "#00b500"
+    ],
+    "seg1": "3.4",
+    "seg2": "3.7",
+    "diff": false,
+    "className": "",
+    "x": 640,
+    "y": 960,
+    "wires": []
+  },
+  {
+    "id": "ui_vrg_txt",
+    "type": "ui_text",
+    "z": "flow_qatra",
+    "group": "g_vrg",
+    "order": 5,
+    "width": 12,
+    "height": 1,
+    "name": "",
+    "label": "Dernière mesure",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": "",
+    "color": "#000000",
+    "x": 640,
+    "y": 1000,
+    "wires": []
+  },
+  {
+    "id": "mqtt_test",
+    "type": "mqtt in",
+    "z": "flow_qatra",
+    "name": "firmware de test",
+    "topic": "zhar/test/#",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "broker_qatra",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 130,
+    "y": 1080,
+    "wires": [
+      [
+        "f_test"
+      ]
+    ]
+  },
+  {
+    "id": "f_test",
+    "type": "function",
+    "z": "flow_qatra",
+    "name": "test → affichage",
+    "func": "// firmware-test : zhar/test/<id> (mesures) et zhar/test/<id>/bouton\nif (msg.topic.endsWith('/bouton')) {\n    return [null, null, null, null, { payload: `${msg.payload} — ${new Date().toLocaleTimeString('fr-FR')}` }];\n}\nconst d = msg.payload || {};\nconst ok = (b) => (b ? '✅' : '❌');\nconst etat = `HX711 ${ok(d.hx711)} · DS18B20 ${d.sondes || 0} ${ok(d.sondes > 0)} · DFPlayer ${ok(d.dfplayer)} · Wi-Fi ${d.rssi} dBm`;\nreturn [\n    d.poids_kg === null ? null : { payload: d.poids_kg },\n    d.temp_c === null ? null : { payload: d.temp_c },\n    { payload: `${d.brut} (facteur ${d.facteur})` },\n    { payload: etat },\n    null\n];",
+    "outputs": 5,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 360,
+    "y": 1080,
+    "wires": [
+      [
+        "ui_t_poids"
+      ],
+      [
+        "ui_t_temp"
+      ],
+      [
+        "ui_t_brut"
+      ],
+      [
+        "ui_t_etat"
+      ],
+      [
+        "ui_t_btn"
+      ]
+    ]
+  },
+  {
+    "id": "ui_t_poids",
+    "type": "ui_gauge",
+    "z": "flow_qatra",
+    "name": "",
+    "group": "g_test",
+    "order": 1,
+    "width": 3,
+    "height": 3,
+    "gtype": "gage",
+    "title": "Balance",
+    "label": "kg",
+    "format": "{{value}}",
+    "min": 0,
+    "max": 30,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 620,
+    "y": 1040,
+    "wires": []
+  },
+  {
+    "id": "ui_t_temp",
+    "type": "ui_gauge",
+    "z": "flow_qatra",
+    "name": "",
+    "group": "g_test",
+    "order": 2,
+    "width": 3,
+    "height": 3,
+    "gtype": "gage",
+    "title": "Sonde",
+    "label": "°C",
+    "format": "{{value}}",
+    "min": 0,
+    "max": 100,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 620,
+    "y": 1080,
+    "wires": []
+  },
+  {
+    "id": "ui_t_brut",
+    "type": "ui_text",
+    "z": "flow_qatra",
+    "group": "g_test",
+    "order": 3,
+    "width": 12,
+    "height": 1,
+    "name": "",
+    "label": "Lecture brute HX711",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": "",
+    "color": "#000000",
+    "x": 620,
+    "y": 1120,
+    "wires": []
+  },
+  {
+    "id": "ui_t_etat",
+    "type": "ui_text",
+    "z": "flow_qatra",
+    "group": "g_test",
+    "order": 4,
+    "width": 12,
+    "height": 1,
+    "name": "",
+    "label": "Composants",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": "",
+    "color": "#000000",
+    "x": 620,
+    "y": 1160,
+    "wires": []
+  },
+  {
+    "id": "ui_t_btn",
+    "type": "ui_text",
+    "z": "flow_qatra",
+    "group": "g_test",
+    "order": 5,
+    "width": 12,
+    "height": 1,
+    "name": "",
+    "label": "Dernier bouton",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": "",
+    "color": "#000000",
+    "x": 620,
+    "y": 1200,
+    "wires": []
+  }
+]

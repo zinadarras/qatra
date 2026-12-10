@@ -1,0 +1,9 @@
+{
+  "points": 2000,
+  "seuil_5pct": 0.538,
+  "caracteristiques": [
+    "z_log_ratio",
+    "z_log_debit"
+  ],
+  "reelles": false
+}

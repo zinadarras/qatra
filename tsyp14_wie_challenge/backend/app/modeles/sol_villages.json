@@ -1,0 +1,50 @@
+{
+  "source": "SoilGrids 2.0 (ISRIC), 0–30 cm, résolution 250 m",
+  "villages": {
+    "menzel temime": {
+      "lat": 36.781,
+      "lon": 10.987,
+      "ph": null,
+      "ph_bas": null,
+      "ph_haut": null,
+      "carbone_g_kg": null,
+      "mo_pct": null,
+      "argile_pct": null,
+      "sable_pct": null,
+      "limon_pct": null,
+      "cec_cmol_kg": null,
+      "azote_g_kg": null,
+      "nom": "Menzel Temime"
+    },
+    "grombalia": {
+      "lat": 36.599,
+      "lon": 10.5,
+      "ph": null,
+      "ph_bas": null,
+      "ph_haut": null,
+      "carbone_g_kg": null,
+      "mo_pct": null,
+      "argile_pct": null,
+      "sable_pct": null,
+      "limon_pct": null,
+      "cec_cmol_kg": null,
+      "azote_g_kg": null,
+      "nom": "Grombalia"
+    },
+    "soliman": {
+      "lat": 36.696,
+      "lon": 10.491,
+      "ph": null,
+      "ph_bas": null,
+      "ph_haut": null,
+      "carbone_g_kg": null,
+      "mo_pct": null,
+      "argile_pct": null,
+      "sable_pct": null,
+      "limon_pct": null,
+      "cec_cmol_kg": null,
+      "azote_g_kg": null,
+      "nom": "Soliman"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "source": "Google Trends (Tunisie)",
+  "termes": {
+    "zhar": "ماء الزهر",
+    "ward": "ماء الورد",
+    "atarchia": "ماء العطرشية"
+  },
+  "periode": {
+    "zhar": [
+      "2021-12-01",
+      "2026-10-01"
+    ],
+    "ward": [
+      "2021-12-01",
+      "2026-10-01"
+    ],
+    "atarchia": [
+      "2021-12-01",
+      "2026-10-01"
+    ]
+  },
+  "indice": {
+    "zhar": {
+      "1": 0.74,
+      "2": 0.79,
+      "3": 1.14,
+      "4": 1.45,
+      "5": 1.31,
+      "6": 1.17,
+      "7": 1.02,
+      "8": 0.92,
+      "9": 0.84,
+      "10": 1.03,
+      "11": 0.87,
+      "12": 0.71
+    },
+    "ward": {
+      "1": 0.6,
+      "2": 0.75,
+      "3": 0.92,
+      "4": 1.32,
+      "5": 1.45,
+      "6": 1.25,
+      "7": 1.17,
+      "8": 1.16,
+      "9": 0.93,
+      "10": 0.85,
+      "11": 0.97,
+      "12": 0.61
+    },
+    "atarchia": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.6,
+      "4": 3.51,
+      "5": 4.45,
+      "6": 0.76,
+      "7": 0.0,
+      "8": 0.58,
+      "9": 0.67,
+      "10": 1.44,
+      "11": 0.0,
+      "12": 0.0
+    }
+  },
+  "serie_creuse": {
+    "zhar": false,
+    "ward": false,
+    "atarchia": true
+  },
+  "regions": {
+    "zhar": [
+      {
+        "region": "Sidi Bou Zid",
+        "indice": 100
+      },
+      {
+        "region": "Beja",
+        "indice": 95
+      },
+      {
+        "region": "Jendouba",
+        "indice": 69
+      },
+      {
+        "region": "Sfax",
+        "indice": 68
+      },
+      {
+        "region": "Nabeul",
+        "indice": 63
+      }
+    ],
+    "ward": [
+      {
+        "region": "Tataouine",
+        "indice": 100
+      },
+      {
+        "region": "Jendouba",
+        "indice": 96
+      },
+      {
+        "region": "Kebili",
+        "indice": 86
+      },
+      {
+        "region": "Siliana",
+        "indice": 76
+      },
+      {
+        "region": "Sidi Bou Zid",
+        "indice": 72
+      }
+    ],
+    "atarchia": [
+      {
+        "region": "Medenine",
+        "indice": 100
+      },
+      {
+        "region": "Jendouba",
+        "indice": 87
+      },
+      {
+        "region": "Kairouan",
+        "indice": 76
+      },
+      {
+        "region": "La Manouba",
+        "indice": 67
+      },
+      {
+        "region": "Ariana",
+        "indice": 65
+      }
+    ]
+  }
+}

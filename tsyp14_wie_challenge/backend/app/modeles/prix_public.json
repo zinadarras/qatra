@@ -1,0 +1,20 @@
+{
+  "description": "log(prix DT/L) = intercept + coefficients ; référence : zhar, vente directe, 1 L, 2026",
+  "intercept": 3.4226,
+  "coefficients": {
+    "produit_ward": 0.2317,
+    "produit_atarchia": -0.2965,
+    "canal_salon": 0.5005,
+    "canal_boutique_en_ligne": 0.0124,
+    "canal_supermarche": -0.8951,
+    "canal_export": 0.4918,
+    "canal_export_industriel": -0.2155,
+    "log_litres": -0.467,
+    "annees_depuis_2026": 0.0759
+  },
+  "observations": 31,
+  "erreur_loo_mediane": 0.205,
+  "erreur_moyenne_naive": 0.54,
+  "eur_tnd": 3.4,
+  "source": "ia/donnees/prix_publics.csv"
+}

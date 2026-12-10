@@ -1,0 +1,110 @@
+# Qatra — déploiement de production sur un serveur (VPS).
+#   cd deploy && cp .env.example .env   (puis remplir .env)
+#   docker compose -f docker-compose.prod.yml up -d --build
+# Ouvre : 80 et 443 (site en HTTPS), 1883 (boîtiers ESP32, MQTT avec mot de passe).
+# La base de données n'est pas exposée sur Internet.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 5s
+      retries: 10
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    environment:
+      MQTT_USER: ${MQTT_USER}
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
+    entrypoint: ["/bin/sh", "/mosquitto/config/start.sh"]
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto-start.sh:/mosquitto/config/start.sh:ro
+      - mqttdata:/mosquitto/data
+    ports:
+      - "1883:1883"
+
+  backend:
+    build: ../backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      MQTT_HOST: mqtt
+      MQTT_PORT: 1883
+      MQTT_USER: ${MQTT_USER}
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
+      PUBLIC_BASE_URL: https://${DOMAIN}
+      CORS_ORIGINS: https://${DOMAIN}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      SESSION_JOURS: ${SESSION_JOURS:-90}
+      COLLECTE_CLE: ${COLLECTE_CLE:-}
+      AZURE_SPEECH_KEY: ${AZURE_SPEECH_KEY:-}
+      AZURE_SPEECH_REGION: ${AZURE_SPEECH_REGION:-westeurope}
+      VOIX_NOM: ${VOIX_NOM:-ar-TN-ReemNeural}
+      VOIX_CACHE: /data/voix
+      KOBO_SERVER: ${KOBO_SERVER:-https://kf.kobotoolbox.org}
+      KOBO_TOKEN: ${KOBO_TOKEN:-}
+      KOBO_ASSET_PRODUCTRICE: ${KOBO_ASSET_PRODUCTRICE:-}
+      KOBO_ASSET_ACHETEUR: ${KOBO_ASSET_ACHETEUR:-}
+    volumes:
+      - voix:/data/voix
+      - cartes:/app/cartes
+    depends_on:
+      db:
+        condition: service_healthy
+      mqtt:
+        condition: service_started
+
+  # Tableau de bord Node-RED (docs/nodered.md) : pas exposé sur Internet,
+  # ouvert depuis le PC par un tunnel SSH : ssh -L 1880:localhost:1880 utilisateur@serveur
+  nodered:
+    build: ../nodered
+    restart: unless-stopped
+    environment:
+      MQTT_HOST: mqtt
+      MQTT_USER: ${MQTT_USER}
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
+      BOITIER_ID: ${BOITIER_ID:-ktr-001}
+      TEMP_MAX_C: ${TEMP_MAX_C:-45}
+      NODE_RED_ADMIN_HASH: ${NODE_RED_ADMIN_HASH:-}
+      TZ: Africa/Tunis
+    volumes:
+      - ../nodered/data:/data
+    depends_on:
+      - mqtt
+    ports:
+      - "127.0.0.1:1880:1880"
+
+  web:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile.prod
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  mqttdata:
+  voix:
+  cartes:
+  caddydata:
+  caddyconfig:
